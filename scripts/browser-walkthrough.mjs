@@ -1,0 +1,591 @@
+/**
+ * End-to-end walkthrough of the Delete Protection prototype in a real browser,
+ * driven over the Chrome DevTools Protocol (no extra dependencies).
+ *
+ * Usage:
+ *   npm run dev                 # in another terminal
+ *   npm run verify:browser
+ *
+ * Screenshots and a JSON report are written to `.artifacts/browser-walkthrough`.
+ * Set CHROME_PATH to override the browser binary, BASE_URL to point at another
+ * origin, and CDP_PORT to avoid collisions (default 9333).
+ */
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const PORT = Number(process.env.CDP_PORT ?? 9333);
+const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
+const OUT = '.artifacts/browser-walkthrough';
+
+const chromeCandidates = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+].filter(Boolean);
+
+mkdirSync(OUT, { recursive: true });
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const results = [];
+const consoleErrors = [];
+
+const reachable = async (url) => {
+  try {
+    const res = await fetch(url);
+    return res.ok;
+  } catch {
+    return false;
+  }
+};
+
+if (!(await reachable(BASE))) {
+  console.error(
+    `Cannot reach ${BASE}. Start the dev server with "npm run dev".`
+  );
+  process.exit(2);
+}
+
+const { existsSync } = await import('node:fs');
+const chromePath = chromeCandidates.find((candidate) => existsSync(candidate));
+if (!chromePath) {
+  console.error(
+    'Chrome/Chromium not found. Set CHROME_PATH to the browser executable.'
+  );
+  process.exit(2);
+}
+
+const profileDir = join(tmpdir(), 'delete-protection-cdp-profile');
+const chrome = spawn(
+  chromePath,
+  [
+    '--headless=new',
+    `--remote-debugging-port=${PORT}`,
+    `--user-data-dir=${profileDir}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--hide-scrollbars',
+    '--window-size=1440,900',
+    'about:blank',
+  ],
+  { stdio: 'ignore' }
+);
+
+const stopChrome = () => {
+  try {
+    chrome.kill('SIGTERM');
+  } catch {
+    // already exited
+  }
+};
+
+process.on('exit', stopChrome);
+
+let endpointReady = false;
+for (let attempt = 0; attempt < 50 && !endpointReady; attempt += 1) {
+  endpointReady = await reachable(`http://127.0.0.1:${PORT}/json/version`);
+  if (!endpointReady) await sleep(200);
+}
+if (!endpointReady) {
+  console.error('Chrome DevTools endpoint did not start.');
+  stopChrome();
+  process.exit(2);
+}
+
+const targets = await (
+  await fetch(`http://127.0.0.1:${PORT}/json/list`)
+).json();
+const page = targets.find((t) => t.type === 'page');
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+
+let nextId = 0;
+const pending = new Map();
+ws.onmessage = (event) => {
+  const message = JSON.parse(event.data);
+  if (message.id && pending.has(message.id)) {
+    const { resolve, reject } = pending.get(message.id);
+    pending.delete(message.id);
+    if (message.error) reject(new Error(JSON.stringify(message.error)));
+    else resolve(message.result);
+  }
+  if (message.method === 'Runtime.exceptionThrown') {
+    consoleErrors.push(
+      message.params.exceptionDetails.exception?.description ??
+        message.params.exceptionDetails.text
+    );
+  }
+  if (
+    message.method === 'Runtime.consoleAPICalled' &&
+    message.params.type === 'error'
+  ) {
+    consoleErrors.push(
+      message.params.args.map((a) => a.description ?? a.value).join(' ')
+    );
+  }
+};
+
+const send = (method, params = {}) =>
+  new Promise((resolve, reject) => {
+    const id = ++nextId;
+    pending.set(id, { resolve, reject });
+    ws.send(JSON.stringify({ id, method, params }));
+    setTimeout(() => {
+      if (pending.has(id)) {
+        pending.delete(id);
+        reject(new Error(`CDP timeout: ${method}`));
+      }
+    }, 15000);
+  });
+
+const evaluate = async (expression) => {
+  const res = await send('Runtime.evaluate', {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (res.exceptionDetails) {
+    throw new Error(
+      `evaluate failed: ${
+        res.exceptionDetails.exception?.description ?? res.exceptionDetails.text
+      }`
+    );
+  }
+  return res.result.value;
+};
+
+const waitFor = async (expression, label, timeout = 12000) => {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const value =
+      typeof expression === 'function'
+        ? await expression().catch(() => false)
+        : await evaluate(expression).catch(() => false);
+    if (value) return value;
+    await sleep(120);
+  }
+  throw new Error(`Timed out waiting for: ${label}`);
+};
+
+const shot = async (name) => {
+  const { data } = await send('Page.captureScreenshot', {
+    format: 'png',
+    captureBeyondViewport: false,
+  });
+  writeFileSync(`${OUT}/${name}.png`, Buffer.from(data, 'base64'));
+};
+
+const click = async (selector, label = selector) => {
+  const result = await evaluate(`(() => {
+    const el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) return 'missing';
+    el.scrollIntoView({ block: 'center' });
+    el.click();
+    return 'ok';
+  })()`);
+  if (result !== 'ok') throw new Error(`click ${label}: ${result}`);
+  await sleep(300);
+};
+
+const clickMenuItem = async (text) => {
+  const result = await evaluate(`(() => {
+    const items = [...document.querySelectorAll('[role="menuitem"]')];
+    const target = items.find((el) => el.textContent.trim() === ${JSON.stringify(
+      text
+    )});
+    if (!target) return 'missing';
+    target.click();
+    return 'ok';
+  })()`);
+  if (result !== 'ok') throw new Error(`menu item ${text}: ${result}`);
+  await sleep(300);
+};
+
+const step = async (name, fn) => {
+  try {
+    await fn();
+    results.push({ step: name, ok: true });
+    console.log(`PASS ${name}`);
+  } catch (error) {
+    results.push({ step: name, ok: false, error: String(error) });
+    console.log(`FAIL ${name}: ${error}`);
+    try {
+      await shot(`failure-${name.replace(/[^a-z0-9]+/gi, '-')}`);
+    } catch {}
+  }
+};
+
+const setViewport = (width, height, mobile = false) =>
+  send('Emulation.setDeviceMetricsOverride', {
+    width,
+    height,
+    deviceScaleFactor: mobile ? 2 : 1,
+    mobile,
+  });
+
+const openDemoControls = async () => {
+  await evaluate(
+    `document.querySelector('[data-testid="open-demo-controls"]').click()`
+  );
+  await waitFor(
+    `document.body.innerText.includes('Prototype states')`,
+    'demo panel'
+  );
+};
+
+const chooseScenario = async (label) => {
+  await evaluate(`(() => {
+    const target = [...document.querySelectorAll('label')]
+      .find((el) => el.textContent.includes(${JSON.stringify(label)}));
+    target.querySelector('input').click();
+    return true;
+  })()`);
+  await sleep(250);
+};
+
+const toggleDemoCheckbox = async (label) => {
+  await evaluate(`(() => {
+    const target = [...document.querySelectorAll('label')]
+      .find((el) => el.textContent.includes(${JSON.stringify(label)}));
+    target.querySelector('input').click();
+    return true;
+  })()`);
+  await sleep(150);
+};
+
+const closeDemoControls = async () => {
+  await evaluate(`(() => {
+    const btn = [...document.querySelectorAll('button')]
+      .find((el) => el.textContent.trim() === 'Close');
+    btn?.click();
+    return true;
+  })()`);
+  await sleep(200);
+};
+
+const NODE_ID = 'e7d1f0a5-6b3c-4d29-9a8e-5c1b7f4d4404';
+
+await send('Page.enable');
+await send('Runtime.enable');
+await send('Log.enable');
+await setViewport(1440, 900);
+
+await step('node list loads from a clean mock database', async () => {
+  await send('Page.navigate', { url: `${BASE}/clusters/prod-us/nodes` });
+  await waitFor(`document.readyState === 'complete'`, 'document ready');
+  await evaluate(`window.localStorage.clear(); true`);
+  await send('Page.reload');
+  await waitFor(
+    `document.querySelectorAll('[data-testid^="node-row-"]').length === 4`,
+    'four node rows'
+  );
+  await shot('01-nodes-list');
+});
+
+await step('protected node carries a lock marker', async () => {
+  const locks = await evaluate(
+    `document.querySelectorAll('[aria-label^="Delete protection is on"]').length`
+  );
+  if (locks !== 1) throw new Error(`expected exactly one lock, found ${locks}`);
+});
+
+await step('row menu offers only Drain and Delete', async () => {
+  await click('[aria-label="Actions for extended-node"]');
+  await waitFor(
+    `document.querySelectorAll('[role="menuitem"]').length === 2`,
+    'menu items'
+  );
+  const labels = await evaluate(
+    `[...document.querySelectorAll('[role="menuitem"]')].map((el) => el.textContent.trim())`
+  );
+  const expected = ['Drain node', 'Delete node'];
+  if (JSON.stringify(labels) !== JSON.stringify(expected)) {
+    throw new Error(`unexpected menu: ${JSON.stringify(labels)}`);
+  }
+  await shot('02-row-menu-protected');
+  await evaluate(`document.body.click()`);
+  await sleep(200);
+});
+
+await step('node details shows the lock and multiline tooltip', async () => {
+  await send('Page.navigate', {
+    url: `${BASE}/clusters/prod-us/nodes/${NODE_ID}`,
+  });
+  await waitFor(
+    `document.body.innerText.includes('Pricing details')`,
+    'details page'
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[aria-label^="Delete protection is enabled"]'))`,
+    'details lock'
+  );
+  await evaluate(
+    `document.querySelector('[aria-label^="Delete protection is enabled"]').dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))`
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[data-testid="delete-protection-details-tooltip"]'))`,
+    'multiline tooltip'
+  );
+  const tooltipText = await evaluate(
+    `document.querySelector('[data-testid="delete-protection-details-tooltip"]').innerText`
+  );
+  if (
+    !tooltipText.includes('Delete protection is enabled') ||
+    !tooltipText.includes(
+      'This node cannot be deleted while protection is enabled'
+    )
+  ) {
+    throw new Error(`unexpected tooltip: ${tooltipText}`);
+  }
+  await shot('03-node-details');
+  await evaluate(
+    `document.querySelector('[aria-label^="Delete protection is enabled"]').dispatchEvent(new MouseEvent('mouseout', { bubbles: true }))`
+  );
+  await sleep(300);
+});
+
+await step(
+  'disable flow: confirm, lock disappears, snackbar shown',
+  async () => {
+    await click('[aria-label="Actions for extended-node"]');
+    await clickMenuItem('Disable delete protection');
+    await waitFor(
+      `Boolean(document.querySelector('[data-testid="disable-delete-protection-dialog"]'))`,
+      'disable dialog'
+    );
+    const banner = await evaluate(
+      `document.querySelector('[data-testid="disable-delete-protection-banner"]')?.textContent ?? ''`
+    );
+    if (!banner.includes('The autoscaler may remove this node')) {
+      throw new Error('disable dialog is missing the autoscaler warning');
+    }
+    await shot('04-disable-dialog');
+    await click('[data-testid="confirm-disable-delete-protection"]');
+    await waitFor(
+      `document.body.innerText.includes('Delete protection disabled')`,
+      'disabled snackbar'
+    );
+    await waitFor(
+      `document.querySelectorAll('[aria-label^="Delete protection is enabled"]').length === 0`,
+      'lock removed'
+    );
+    await shot('05-after-disable');
+  }
+);
+
+await step('enable flow: confirm, lock returns, snackbar shown', async () => {
+  await click('[aria-label="Actions for extended-node"]');
+  await clickMenuItem('Enable delete protection');
+  await waitFor(
+    `Boolean(document.querySelector('[data-testid="enable-delete-protection-dialog"]'))`,
+    'enable dialog'
+  );
+  const banner = await evaluate(
+    `document.querySelector('[data-testid="enable-delete-protection-banner"]')?.textContent ?? ''`
+  );
+  if (!banner.includes('The autoscaler won’t remove this node')) {
+    throw new Error('enable dialog is missing the autoscaler explanation');
+  }
+  await shot('06-enable-dialog');
+  await click('[data-testid="confirm-enable-delete-protection"]');
+  await waitFor(
+    `document.body.innerText.includes('Delete protection enabled')`,
+    'enabled snackbar'
+  );
+  await waitFor(
+    `Boolean(document.querySelector('[aria-label^="Delete protection is enabled"]'))`,
+    'lock restored'
+  );
+  await shot('07-after-enable');
+});
+
+await step(
+  'failed protection update shows an inline error and keeps the dialog',
+  async () => {
+    await openDemoControls();
+    await toggleDemoCheckbox('Fail delete protection updates');
+    await closeDemoControls();
+
+    await click('[aria-label="Actions for extended-node"]');
+    await clickMenuItem('Disable delete protection');
+    await waitFor(
+      `Boolean(document.querySelector('[data-testid="disable-delete-protection-dialog"]'))`,
+      'disable dialog for failure'
+    );
+    await click('[data-testid="confirm-disable-delete-protection"]');
+    await waitFor(
+      `document.body.innerText.includes('Couldn’t disable delete protection')`,
+      'inline error banner'
+    );
+    const stillOpen = await evaluate(
+      `Boolean(document.querySelector('[data-testid="disable-delete-protection-dialog"]'))`
+    );
+    if (!stillOpen) throw new Error('dialog closed after a failed request');
+    await shot('08-error-state');
+    await click('[data-testid="cancel-disable-delete-protection"]');
+
+    await openDemoControls();
+    await toggleDemoCheckbox('Fail delete protection updates');
+    await closeDemoControls();
+  }
+);
+
+await step('delete protected flow: acknowledgment gates deletion', async () => {
+  await send('Page.navigate', { url: `${BASE}/clusters/prod-us/nodes` });
+  await waitFor(
+    `document.querySelectorAll('[data-testid^="node-row-"]').length === 4`,
+    'list ready'
+  );
+  await click('[aria-label="Actions for extended-node"]');
+  await clickMenuItem('Delete node');
+  await waitFor(
+    `Boolean(document.querySelector('[data-testid="delete-protected-node-dialog"]'))`,
+    'delete dialog'
+  );
+  const disabled = await evaluate(
+    `document.querySelector('[data-testid="confirm-delete-protected-node"]').disabled`
+  );
+  if (!disabled) throw new Error('Delete node enabled before acknowledgment');
+  await shot('09-delete-dialog-disabled');
+  await evaluate(
+    `document.querySelector('[data-testid="acknowledge-delete-protection"]').click()`
+  );
+  await waitFor(
+    `document.querySelector('[data-testid="confirm-delete-protected-node"]').disabled === false`,
+    'confirm enabled'
+  );
+  await shot('10-delete-dialog-enabled');
+});
+
+await step(
+  'deleting removes the row and shows the audit-log snackbar',
+  async () => {
+    await click('[data-testid="confirm-delete-protected-node"]');
+    await waitFor(
+      `document.querySelectorAll('[data-testid^="node-row-"]').length === 3`,
+      'three rows after delete'
+    );
+    await waitFor(
+      `document.body.innerText.includes('Node deleted')`,
+      'delete snackbar'
+    );
+    await waitFor(
+      `document.body.innerText.includes('View audit log')`,
+      'audit log link'
+    );
+    await shot('11-after-delete');
+  }
+);
+
+await step('audit log records the deletion', async () => {
+  await evaluate(`(() => {
+    const link = [...document.querySelectorAll('a')]
+      .find((a) => a.textContent.trim() === 'View audit log');
+    link.click();
+    return true;
+  })()`);
+  await waitFor(`location.pathname.endsWith('/audit-log')`, 'audit log route');
+  await waitFor(
+    `document.body.innerText.includes('Node deleted')`,
+    'audit event'
+  );
+  await shot('12-audit-log');
+});
+
+await step('empty cluster state', async () => {
+  await send('Page.navigate', { url: `${BASE}/clusters/prod-us/nodes` });
+  await waitFor(
+    `document.querySelectorAll('[data-testid^="node-row-"]').length === 3`,
+    'list ready again'
+  );
+  await openDemoControls();
+  await chooseScenario('Empty cluster');
+  await closeDemoControls();
+  await waitFor(
+    `Boolean(document.querySelector('[data-testid="nodes-empty-state"]'))`,
+    'empty state'
+  );
+  await shot('13-empty-state');
+  await openDemoControls();
+  await chooseScenario('Normal');
+  await closeDemoControls();
+  await waitFor(
+    `document.querySelectorAll('[data-testid^="node-row-"]').length === 3`,
+    'list restored'
+  );
+});
+
+await step('slow scenario shows loading skeletons', async () => {
+  await openDemoControls();
+  await chooseScenario('Slow network');
+  await closeDemoControls();
+  await waitFor(
+    `document.querySelectorAll('.MuiSkeleton-root').length > 0`,
+    'skeleton rows during slow load',
+    2000
+  );
+  await shot('14-loading');
+  await waitFor(
+    `document.querySelectorAll('[data-testid^="node-row-"]').length === 3`,
+    'slow list load',
+    6000
+  );
+  await openDemoControls();
+  await chooseScenario('Normal');
+  await closeDemoControls();
+  await waitFor(
+    `document.querySelectorAll('[data-testid^="node-row-"]').length === 3`,
+    'list restored after slow scenario'
+  );
+});
+
+await step('narrow viewport has no page-wide horizontal scroll', async () => {
+  await setViewport(390, 844, false);
+  await sleep(600);
+  await shot('15-narrow');
+  const metrics = await evaluate(`(() => {
+    const el = document.documentElement;
+    const tableScroller = [...document.querySelectorAll('[data-testid="nodes-table-card"] div')]
+      .find((node) => getComputedStyle(node).overflowX === 'auto');
+    if (!tableScroller) throw new Error('table scroller missing');
+    tableScroller.scrollLeft = 300;
+    const tableScrollLeft = tableScroller.scrollLeft;
+    tableScroller.scrollLeft = 0;
+    return {
+      clientWidth: el.clientWidth,
+      innerWidth: window.innerWidth,
+      pageScrollLeft: el.scrollLeft,
+      bodyScrollLeft: document.body.scrollLeft,
+      tableScrollLeft,
+    };
+  })()`);
+  if (metrics.pageScrollLeft !== 0 || metrics.bodyScrollLeft !== 0) {
+    throw new Error(`page shifts horizontally: ${JSON.stringify(metrics)}`);
+  }
+  if (!(metrics.tableScrollLeft > 0)) {
+    throw new Error(
+      `table does not scroll internally: ${JSON.stringify(metrics)}`
+    );
+  }
+  console.log('narrow metrics', metrics);
+  await setViewport(1440, 900);
+});
+
+console.log('\nConsole errors:', consoleErrors.length ? consoleErrors : 'none');
+console.log(
+  `\nSummary: ${results.filter((r) => r.ok).length} passed, ${
+    results.filter((r) => !r.ok).length
+  } failed`
+);
+writeFileSync(
+  `${OUT}/results.json`,
+  JSON.stringify({ results, consoleErrors }, null, 2)
+);
+
+ws.close();
+stopChrome();
+process.exit(results.some((r) => !r.ok) ? 1 : 0);
