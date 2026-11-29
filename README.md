@@ -49,13 +49,23 @@ copying the library:
 - `src/design-system/tokens/` contains the **generated token CSS from the
   design system** (`tokens.css`, `app-tokens.css`, `typography.css`) — the same
   primitives, semantic light/dark theme variables, radii and type scale.
-- `src/design-system/` reimplements the DS component APIs actually used —
-  `Button` (`primary | secondary | ghost | danger | text`), `Dialog`,
+- `src/design-system/vendor/hex-icon/` contains the design-system **HexIcon**
+  and **HexIconContainer** copied verbatim from
+  `libs/design-system/src/components/hex-icons` — all eight colour variants,
+  the inset-shadow layer and the animation keyframes. Only import paths were
+  adapted (Phosphor icons instead of the DS re-export, local ports of
+  `useThemeColors` and `mergeSx`), and `HexIcon` exposes the `opacity` prop its
+  container already supports.
+- `src/design-system/` provides the remaining DS component APIs actually used
+  — `Button` (`primary | secondary | ghost | danger | text`), `Dialog`,
   `Banner`, `Chip`, `Checkbox`, `EntityActions`/`EntityAction`, `Tooltip`,
-  `Typography` (`P10R … H1` variants), `SurfaceCard`, `HexIcon`,
-  `Skeleton`, `EmptyState`, `FailedToLoad`, `notify` — on the same MUI
-  foundation, reading only DS tokens. Component names, variants and props
-  follow the original.
+  `Typography` (`P10R … H1` variants), `SurfaceCard`, `SearchInput`,
+  `SelectField`, `Skeleton`, `EmptyState`, `FailedToLoad`, `notify` — on the
+  same MUI foundation, reading only DS tokens, with the DS names, variants and
+  props. These stay API-compatible implementations because
+  `@cast/design-system` resolves to the private registry and its full source
+  pulls the chart/table/editor stack (see
+  [docs/DESIGN-NOTES.md](docs/DESIGN-NOTES.md)).
 - Fonts (Poppins, Bai Jamjuree, Space Mono) and the Cast mark are the assets
   bundled with the console, copied for offline fidelity.
 
@@ -228,7 +238,7 @@ location.
 | `npm run lint`           | passed, 0 warnings/errors                            |
 | `npm run format:check`   | passed                                               |
 | `npm run test`           | 32/32 tests passed (7 files)                         |
-| `npm run build`          | passed — 757.08 kB JS (203.77 kB gzip), 67.10 kB CSS |
+| `npm run build`          | passed — 780.50 kB JS (208.69 kB gzip), 67.10 kB CSS |
 | `npm run verify:browser` | 13/13 checks passed, no console errors               |
 
 Browser checks cover: clean list load, lock marker, row menu contents, details

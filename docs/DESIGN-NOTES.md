@@ -94,20 +94,48 @@ border would add 2px per element).
 Measured from `1476:157569` (Resources) and `1476:157585` (Pricing) and asserted
 in the browser walkthrough:
 
-| Region         | Value                                                                                                                     |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Card shell     | white, radius 10px, no outer stroke; header 46px (padding 12/16, title 14/22 weight 600), 1px `#e1e7ea` divider           |
-| Resources card | 305px tall, content padding 16/16/32; 4-up grid with 16px gaps                                                            |
-| Resource card  | 259×210 in the design, radius 6px, inset stroke grey-100 (`#f4f6f9`), padding 16, gap 16                                  |
-| Resource text  | label 12/18 weight 600 grey-900; value 28/36 weight 600; unit 12/18 weight 400 grey-500                                   |
-| Usage bar      | 8px tall, radius 999: requested `#5294f7`, allocatable `#e1e7ea`, 1px spacer, overhead `#40545d`                          |
-| Legend         | 8×8 radius-2 swatches, label 10/12 weight 500 uppercase grey-500, value 12/18 grey-900, 18px rows with 6px gaps           |
-| Empty state    | HexIcon 34×40 (hexagon `#82b4ff`, white badge, check `#417ae9`) + caption 12/18 grey-500                                  |
-| Pricing card   | 270px tall; labels 10/12 weight 600 grey-500 with 12px info icons; values 14/22 weight 600 + `/h` 12/18 grey-500          |
-| Pricing layout | 24px gaps, 20px arrow between list/effective price, two 1×40 vertical dividers, full-width divider before the empty state |
+| Region         | Value                                                                                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Card shell     | white, radius 10px, no outer stroke; header 46px (padding 12/16, title 14/22 weight 600), 1px `#e1e7ea` divider                                                                                                     |
+| Resources card | 305px tall, content padding 16/16/32; 4-up grid with 16px gaps                                                                                                                                                      |
+| Resource card  | 259×210 in the design, radius 6px, inset stroke grey-100 (`#f4f6f9`), padding 16, gap 16                                                                                                                            |
+| Resource text  | label 12/18 weight 600 grey-900; value 28/36 weight 600; unit 12/18 weight 400 grey-500                                                                                                                             |
+| Usage bar      | 8px tall, radius 999: requested `#5294f7`, allocatable `#e1e7ea`, 1px spacer, overhead `#40545d`                                                                                                                    |
+| Legend         | 8×8 radius-2 swatches, label 10/12 weight 500 uppercase grey-500, value 12/18 grey-900, 18px rows with 6px gaps                                                                                                     |
+| Empty state    | Design-system HexIcon (vendored, size 40, static, `variant="success"`): `#82b4ff` hexagon with the library's `#417ae9` filled check-circle badge (knocked-out check) and its 15% halo layer; caption 12/18 grey-500 |
+| Pricing card   | 270px tall; labels 10/12 weight 600 grey-500 with 12px info icons; values 14/22 weight 600 + `/h` 12/18 grey-500                                                                                                    |
+| Pricing layout | 24px gaps, 20px arrow between list/effective price, two 1×40 vertical dividers, full-width divider before the empty state                                                                                           |
 
 All colors map to design-system tokens (`blue-400`, `grey-100/200/500/600/900`,
 `blue-300`, `blue-500`); no ad-hoc hex values are used in components.
+
+### Node list section ratios
+
+Measured from frame `1476:134241` (node list page) and asserted in the browser
+walkthrough:
+
+| Region         | Value                                                                                                                                                                                                                                                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Page container | max-width **1920px**, min-width **400px**, width 100%, padding **26px 40px**, centred, flex column, border-box (matches the console page CSS)                                                                                                                                                                      |
+| Page rhythm    | 24px between header, filter toolbar, tabs and table card; title 28/36 weight 600                                                                                                                                                                                                                                   |
+| Filter row     | 32px tall, 8px gaps: search fills the row, three selects 144px, Filter button 87px; inputs radius 5px                                                                                                                                                                                                              |
+| Tabs           | 30px tall, 32px gaps, 14/22 labels (500 inactive, 600 active blue-500), 2px active indicator                                                                                                                                                                                                                       |
+| Table card     | radius 10px, header 52px (12/16 padding, 14/22 weight 600 title), 28px view switch, **40px header cells** on `#fcfcfe` with 10/12 weight-600 grey-900 labels, sort arrows on every column and info icons on CPU/MEM/GPU/EPH; 40px rows                                                                             |
+| Row controls   | DS checkboxes from the console theme (20px, radius 4, white body, `--theme-border-action-control` grey-300 `#bac3c8` border, `--theme-border-action-control-hover` on hover, `#417ae9` checked / `#2a5cbb` hover, white check), copy icon, globe marker for extended nodes, lock for delete-protected nodes        |
+| Table columns  | fixed layout: **checkbox 72 (centered)**, name 170, type 140, managed by 90, offering 118, price 120, CPU 90, MEM 94, GPU 64, EPH 64, status 82, actions 40; the table uses `width:100%` with `min-width:400px` and fills the 1920px-max content column; header and row checkbox share the same centred x-position |
+
+Inputs and selects use the shared `SearchInput` and `SelectField` design-system
+components, and the view presets use the DS `ToggleButtonGroup` /
+`ToggleButton` (grey-125 track, 2px padding/gaps, 24px white selected chip,
+12/18 semibold labels).
+
+Control states from the Figma components:
+
+| Control    | Default                                  | Hover           | Focus/Selected                                   |
+| ---------- | ---------------------------------------- | --------------- | ------------------------------------------------ |
+| Search     | stroke #e1e7ea, radius 5                 | stroke #bac3c8  | stroke #417ae9 (blue-500)                        |
+| Checkbox   | white, stroke grey-300 #bac3c8, radius 4 | stroke grey-400 | checked #417ae9, hover #2a5cbb, 14px white check |
+| Table head | 40px, #fcfcfe, 10/12 600 grey-500        | —               | —                                                |
 
 ## Follow-up design clarifications
 

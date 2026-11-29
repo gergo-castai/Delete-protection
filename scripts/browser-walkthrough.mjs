@@ -325,6 +325,109 @@ await step('node list loads from a clean mock database', async () => {
     `document.querySelectorAll('[data-testid^="node-row-"]').length === 4`,
     'four node rows'
   );
+  const listMetrics = await evaluate(`(() => {
+    const rect = (el) =>
+      el
+        ? {
+            w: Math.round(el.getBoundingClientRect().width),
+            h: Math.round(el.getBoundingClientRect().height),
+          }
+        : null;
+    const cs = (el) => (el ? getComputedStyle(el) : null);
+    const selectRects = [
+      ...document.querySelectorAll(
+        '[data-testid="workload-filter"], [data-testid="managed-by-filter"], [data-testid="status-filter"]'
+      ),
+    ].map((el) => rect(el.closest('.MuiInputBase-root') || el));
+    const search = document
+      .querySelector('[data-testid="nodes-search"]')
+      ?.closest('div');
+    const filter = document.querySelector('[data-testid="open-filters"]');
+    const tablist = document.querySelector(
+      '[role="tablist"][aria-label="Node views"]'
+    );
+    const tab = tablist ? tablist.querySelector('[role="tab"]') : null;
+    const card = document.querySelector('[data-testid="nodes-table-card"]');
+    const cardHeader = card ? card.firstElementChild : null;
+    const row = document.querySelector('[data-testid^="node-row-"]');
+    const action = document.querySelector('[data-testid^="node-actions-"]');
+    const cardRect = card ? card.getBoundingClientRect() : null;
+    const actionRect = action ? action.getBoundingClientRect() : null;
+    return {
+      search: rect(search),
+      selects: selectRects,
+      filter: rect(filter),
+      tablistGap: tablist ? cs(tablist).columnGap : null,
+      tabHeight: rect(tab)?.h,
+      tabFont: tab ? cs(tab).fontSize + '/' + cs(tab).lineHeight : null,
+      cardRadius: card ? cs(card).borderRadius : null,
+      cardHeader: rect(cardHeader),
+      rowHeight: rect(row)?.h,
+      headerLabel: (() => {
+        const th = document.querySelector('thead th:nth-child(2)');
+        const el = th ? th.querySelector('button') || th : null;
+        return el
+          ? cs(el).fontSize + '/' + cs(el).lineHeight + ' ' + cs(el).fontWeight + ' ' + cs(el).color
+          : null;
+      })(),
+      headerCheckbox: (() => {
+        const root = document.querySelector('[data-testid="select-all-nodes"]')?.closest('.MuiCheckbox-root');
+        const box = root ? root.querySelector('.DsCheckbox-box') : null;
+        return box
+          ? { border: cs(box).borderColor, radius: cs(box).borderRadius, w: Math.round(box.getBoundingClientRect().width) }
+          : null;
+      })(),
+      globeMarker: Boolean(document.querySelector('[aria-label="Extended node"]')),
+      headerIcons: document.querySelectorAll('thead svg').length,
+      actionsInsideCard:
+        !!cardRect && !!actionRect
+          ? actionRect.right <= cardRect.right - 2
+          : false,
+    };
+  })()`);
+
+  if (
+    listMetrics.search?.h !== 32 ||
+    listMetrics.selects.some((select) => select.h !== 32 || select.w !== 144) ||
+    listMetrics.filter?.h !== 32 ||
+    listMetrics.filter?.w !== 87
+  ) {
+    throw new Error(`filter ratios wrong: ${JSON.stringify(listMetrics)}`);
+  }
+  if (
+    listMetrics.tabHeight !== 30 ||
+    listMetrics.tablistGap !== '32px' ||
+    listMetrics.tabFont !== '14px/22px'
+  ) {
+    throw new Error(`tab ratios wrong: ${JSON.stringify(listMetrics)}`);
+  }
+  if (listMetrics.headerLabel !== '10px/12px 600 rgb(5, 25, 34)') {
+    throw new Error(`header label wrong: ${listMetrics.headerLabel}`);
+  }
+  if (
+    !listMetrics.headerCheckbox ||
+    listMetrics.headerCheckbox.border !== 'rgb(186, 195, 200)' ||
+    listMetrics.headerCheckbox.radius !== '4px' ||
+    listMetrics.headerCheckbox.w !== 20
+  ) {
+    throw new Error(
+      `header checkbox wrong: ${JSON.stringify(listMetrics.headerCheckbox)}`
+    );
+  }
+  if (!listMetrics.globeMarker || listMetrics.headerIcons < 12) {
+    throw new Error(
+      `row/header icons missing: globe=${listMetrics.globeMarker} icons=${listMetrics.headerIcons}`
+    );
+  }
+  if (
+    listMetrics.cardRadius !== '10px' ||
+    listMetrics.cardHeader?.h !== 52 ||
+    listMetrics.rowHeight !== 40 ||
+    !listMetrics.actionsInsideCard
+  ) {
+    throw new Error(`table card ratios wrong: ${JSON.stringify(listMetrics)}`);
+  }
+
   await shot('01-nodes-list');
 });
 
@@ -476,7 +579,7 @@ await step('node details shows the lock and multiline tooltip', async () => {
   }
   if (
     cardMetrics.hexicons.length < 3 ||
-    cardMetrics.hexicons.some((icon) => icon.w !== 34 || icon.h !== 40)
+    cardMetrics.hexicons.some((icon) => icon.w !== 40 || icon.h !== 40)
   ) {
     fail(`hex icons ${JSON.stringify(cardMetrics.hexicons)}`);
   }
