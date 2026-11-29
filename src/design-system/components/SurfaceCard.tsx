@@ -16,16 +16,16 @@ export type SurfaceCardProps = {
 };
 
 /**
- * White content surface used across console pages (tables, resource cards,
- * pricing sections). Mirrors the Cast console paper surface: 1px neutral
- * border, 4px radius, no elevation.
+ * White content surface used across console pages (Resources, Pricing,
+ * Workloads, audit log). Matches the design-system card: 10px radius, 46px
+ * header (12/16 padding, 14/22 semibold title) and a 1px neutral divider.
  */
 export const SurfaceCard = ({
   children,
   title,
   subtitle,
   action,
-  padding = '16px 20px',
+  padding = '16px',
   testId,
   sx,
 }: SurfaceCardProps) => (
@@ -36,8 +36,7 @@ export const SurfaceCard = ({
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: tokens.color.bg.surface,
-        border: `1px solid ${tokens.color.border.neutral}`,
-        borderRadius: tokens.radius.lg,
+        borderRadius: '10px',
         overflow: 'hidden',
       },
       ...(Array.isArray(sx) ? sx : [sx]),
@@ -49,13 +48,18 @@ export const SurfaceCard = ({
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          padding: '12px 20px',
-          borderBottom: `1px solid ${tokens.color.border.neutralSubtle}`,
+          minHeight: 46,
+          padding: '12px 16px',
+          borderBottom: `1px solid ${tokens.color.border.neutral}`,
         }}
       >
         <Box sx={{ display: 'flex', flexDirection: 'column' }}>
           {title ? (
-            <Typography variant="P14B" component="h2">
+            <Typography
+              variant="P14R"
+              component="h2"
+              sx={{ fontWeight: 600, color: tokens.color.fg.primary }}
+            >
               {title}
             </Typography>
           ) : null}

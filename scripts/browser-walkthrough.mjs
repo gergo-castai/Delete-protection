@@ -383,6 +383,116 @@ await step('node details shows the lock and multiline tooltip', async () => {
   ) {
     throw new Error(`unexpected tooltip: ${tooltipText}`);
   }
+  const cardMetrics = await evaluate(`(() => {
+    const rect = (el) =>
+      el
+        ? {
+            w: Math.round(el.getBoundingClientRect().width),
+            h: Math.round(el.getBoundingClientRect().height),
+          }
+        : null;
+    const css = (el) => (el ? getComputedStyle(el) : null);
+    const byText = (root, text) =>
+      root
+        ? [...root.querySelectorAll('*')].find(
+            (el) => el.children.length === 0 && el.textContent.trim() === text
+          )
+        : null;
+    const resources = document.querySelector('[data-testid="node-resources"]');
+    const pricing = document.querySelector('[data-testid="node-pricing"]');
+    const cpu = document.querySelector('[data-testid="resource-cpu"]');
+    const swatches = cpu
+      ? [...cpu.querySelectorAll('div')]
+          .filter((el) => {
+            const style = getComputedStyle(el);
+            return style.width === '8px' && style.height === '8px';
+          })
+          .map((el) => getComputedStyle(el).backgroundColor)
+      : [];
+    const hexicons = [...document.querySelectorAll('svg')]
+      .filter((el) => el.getAttribute('viewBox') === '0 0 65 72')
+      .map(rect);
+    const label = byText(cpu, 'CPU');
+    const value = byText(cpu, '45');
+    const priceLabel = byText(pricing, 'INSTANCE LIST PRICE');
+    const priceValue = byText(pricing, '$1.00');
+    const verticals = pricing
+      ? [...pricing.querySelectorAll('.MuiDivider-root')]
+          .map(rect)
+          .filter((r) => r && r.h === 40)
+      : [];
+    const fontOf = (el) =>
+      el
+        ? [
+            css(el).fontSize,
+            css(el).lineHeight,
+            css(el).fontWeight,
+            css(el).color,
+          ].join(' ')
+        : null;
+    return {
+      resourcesH: rect(resources)?.h,
+      resourceCards: [...document.querySelectorAll('[data-testid^="resource-"]')]
+        .map(rect)
+        .filter((r) => r && r.w > 100),
+      labelFont: fontOf(label),
+      valueFont: fontOf(value),
+      swatches,
+      hexicons,
+      pricingH: rect(pricing)?.h,
+      priceLabelFont: fontOf(priceLabel),
+      priceValueFont: fontOf(priceValue),
+      verticalDividers: verticals.length,
+    };
+  })()`);
+
+  const fail = (message) => {
+    throw new Error(message);
+  };
+  if (cardMetrics.resourcesH !== 305) {
+    fail(`resources card height ${cardMetrics.resourcesH}, expected 305`);
+  }
+  if (
+    cardMetrics.resourceCards.length !== 4 ||
+    cardMetrics.resourceCards.some((card) => card.h !== 210)
+  ) {
+    fail(`resource cards ${JSON.stringify(cardMetrics.resourceCards)}`);
+  }
+  if (cardMetrics.labelFont !== '12px 18px 600 rgb(5, 25, 34)') {
+    fail(`resource label font ${cardMetrics.labelFont}`);
+  }
+  if (cardMetrics.valueFont !== '28px 36px 600 rgb(5, 25, 34)') {
+    fail(`resource value font ${cardMetrics.valueFont}`);
+  }
+  const expectedSwatches = [
+    'rgb(82, 148, 247)',
+    'rgb(225, 231, 234)',
+    'rgb(64, 84, 93)',
+  ];
+  if (
+    JSON.stringify(cardMetrics.swatches) !== JSON.stringify(expectedSwatches)
+  ) {
+    fail(`legend swatches ${JSON.stringify(cardMetrics.swatches)}`);
+  }
+  if (
+    cardMetrics.hexicons.length < 3 ||
+    cardMetrics.hexicons.some((icon) => icon.w !== 34 || icon.h !== 40)
+  ) {
+    fail(`hex icons ${JSON.stringify(cardMetrics.hexicons)}`);
+  }
+  if (cardMetrics.pricingH !== 270) {
+    fail(`pricing card height ${cardMetrics.pricingH}, expected 270`);
+  }
+  if (cardMetrics.priceLabelFont !== '10px 12px 600 rgb(93, 110, 117)') {
+    fail(`pricing label font ${cardMetrics.priceLabelFont}`);
+  }
+  if (cardMetrics.priceValueFont !== '14px 22px 600 rgb(5, 25, 34)') {
+    fail(`pricing value font ${cardMetrics.priceValueFont}`);
+  }
+  if (cardMetrics.verticalDividers !== 2) {
+    fail(`pricing dividers ${cardMetrics.verticalDividers}, expected 2`);
+  }
+
   await shot('03-node-details');
   await evaluate(
     `document.querySelector('[aria-label^="Delete protection is enabled"]').dispatchEvent(new MouseEvent('mouseout', { bubbles: true }))`

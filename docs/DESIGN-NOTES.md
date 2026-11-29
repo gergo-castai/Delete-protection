@@ -89,6 +89,26 @@ CSS `border` was replaced with `inset` box shadows for the dialog, alert and
 impact panel because the design strokes sit inside the frame box (a plain
 border would add 2px per element).
 
+### Node details cards
+
+Measured from `1476:157569` (Resources) and `1476:157585` (Pricing) and asserted
+in the browser walkthrough:
+
+| Region         | Value                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Card shell     | white, radius 10px, no outer stroke; header 46px (padding 12/16, title 14/22 weight 600), 1px `#e1e7ea` divider           |
+| Resources card | 305px tall, content padding 16/16/32; 4-up grid with 16px gaps                                                            |
+| Resource card  | 259×210 in the design, radius 6px, inset stroke grey-100 (`#f4f6f9`), padding 16, gap 16                                  |
+| Resource text  | label 12/18 weight 600 grey-900; value 28/36 weight 600; unit 12/18 weight 400 grey-500                                   |
+| Usage bar      | 8px tall, radius 999: requested `#5294f7`, allocatable `#e1e7ea`, 1px spacer, overhead `#40545d`                          |
+| Legend         | 8×8 radius-2 swatches, label 10/12 weight 500 uppercase grey-500, value 12/18 grey-900, 18px rows with 6px gaps           |
+| Empty state    | HexIcon 34×40 (hexagon `#82b4ff`, white badge, check `#417ae9`) + caption 12/18 grey-500                                  |
+| Pricing card   | 270px tall; labels 10/12 weight 600 grey-500 with 12px info icons; values 14/22 weight 600 + `/h` 12/18 grey-500          |
+| Pricing layout | 24px gaps, 20px arrow between list/effective price, two 1×40 vertical dividers, full-width divider before the empty state |
+
+All colors map to design-system tokens (`blue-400`, `grey-100/200/500/600/900`,
+`blue-300`, `blue-500`); no ad-hoc hex values are used in components.
+
 ## Follow-up design clarifications
 
 Two details were confirmed against the linked Figma nodes after the first

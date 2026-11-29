@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
 
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom';
 
@@ -17,6 +18,7 @@ import {
   Chip,
   EmptyState,
   FailedToLoad,
+  HexIcon,
   Icons,
   Skeleton,
   SurfaceCard,
@@ -109,6 +111,21 @@ const DetailTabs = ({
   );
 };
 
+const CARD_STROKE = `inset 0 0 0 1px ${tokens.color.palette.grey100}`;
+
+const statLabelSx = {
+  fontSize: '12px',
+  lineHeight: '18px',
+  fontWeight: 600,
+  color: tokens.color.fg.primary,
+} as const;
+
+const statCaptionSx = {
+  fontSize: '12px',
+  lineHeight: '18px',
+  color: tokens.color.fg.secondary,
+} as const;
+
 const StackedBar = ({
   requested,
   allocatable,
@@ -117,83 +134,126 @@ const StackedBar = ({
   requested: number;
   allocatable: number;
   overhead: number;
-}) => {
-  const total = Math.max(requested + allocatable + overhead, 1);
-  const segments = [
-    { value: requested, color: tokens.color.palette.blue300 },
-    { value: allocatable, color: tokens.color.palette.grey200 },
-    { value: overhead, color: tokens.color.palette.grey600 },
-  ];
-
-  return (
+}) => (
+  <Box
+    role="presentation"
+    sx={{
+      display: 'flex',
+      height: 8,
+      borderRadius: '999px',
+      overflow: 'hidden',
+      backgroundColor: tokens.color.palette.grey200,
+    }}
+  >
     <Box
-      aria-hidden="true"
       sx={{
-        display: 'flex',
-        height: 8,
-        borderRadius: tokens.radius.full,
-        overflow: 'hidden',
-        my: '12px',
+        width: `${requested}%`,
+        flexShrink: 0,
+        backgroundColor: tokens.color.palette.blue400,
       }}
-    >
-      {segments.map((segment, index) => (
-        <Box
-          key={index}
-          sx={{
-            width: `${(segment.value / total) * 100}%`,
-            backgroundColor: segment.color,
-          }}
-        />
-      ))}
-    </Box>
-  );
-};
+    />
+    <Box
+      sx={{
+        width: `${allocatable}%`,
+        flexShrink: 0,
+        backgroundColor: tokens.color.palette.grey200,
+      }}
+    />
+    {overhead > 0 ? (
+      <Box
+        sx={{
+          width: '1px',
+          flexShrink: 0,
+          backgroundColor: tokens.color.bg.surface,
+        }}
+      />
+    ) : null}
+    <Box
+      sx={{
+        width: `${overhead}%`,
+        flexShrink: 0,
+        backgroundColor: tokens.color.palette.grey600,
+      }}
+    />
+  </Box>
+);
 
-const LegendItem = ({
+const LegendRow = ({
   color,
   label,
   value,
 }: {
   color: string;
   label: string;
-  value: string;
+  value: number;
 }) => (
-  <Box
-    sx={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: '6px',
-      padding: '4px 0',
-      fontSize: '10px',
-      lineHeight: '16px',
-      fontWeight: 700,
-      letterSpacing: '0.04em',
-      textTransform: 'uppercase',
-      color: tokens.color.fg.secondary,
-      fontFamily: tokens.typography.fontFamilyBody,
-    }}
-  >
+  <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px', height: 18 }}>
     <Box
       aria-hidden="true"
-      sx={{ width: 8, height: 8, borderRadius: '1px', backgroundColor: color }}
+      sx={{
+        width: 8,
+        height: 8,
+        borderRadius: '2px',
+        backgroundColor: color,
+        flexShrink: 0,
+      }}
     />
-    <span>{label}</span>
-    <Box component="span" sx={{ ml: 'auto', color: tokens.color.fg.primary }}>
-      {value}
-    </Box>
+    <Typography
+      sx={{
+        flex: 1,
+        fontSize: '10px',
+        lineHeight: '12px',
+        fontWeight: 500,
+        letterSpacing: 0,
+        textTransform: 'uppercase',
+        color: tokens.color.fg.secondary,
+      }}
+    >
+      {label}
+    </Typography>
+    <Typography
+      sx={{
+        fontSize: '12px',
+        lineHeight: '18px',
+        color: tokens.color.fg.primary,
+      }}
+    >
+      {value}%
+    </Typography>
   </Box>
 );
 
-const ResourceColumn = ({
+const ResourceCardShell = ({
+  children,
+  testId,
+}: {
+  children: ReactNode;
+  testId?: string;
+}) => (
+  <Box
+    data-testid={testId}
+    sx={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '16px',
+      minHeight: 210,
+      padding: '16px',
+      backgroundColor: tokens.color.bg.surface,
+      borderRadius: '6px',
+      boxShadow: CARD_STROKE,
+    }}
+  >
+    {children}
+  </Box>
+);
+
+const StatCard = ({
   label,
   value,
   unit,
   requested,
   allocatable,
   overhead,
-  requestedLabel,
-  allocatableLabel,
-  overheadLabel,
   testId,
 }: {
   label: string;
@@ -202,51 +262,109 @@ const ResourceColumn = ({
   requested: number;
   allocatable: number;
   overhead: number;
-  requestedLabel: string;
-  allocatableLabel: string;
-  overheadLabel: string;
   testId: string;
 }) => (
-  <Box data-testid={testId} sx={{ padding: '16px 20px', minWidth: 200 }}>
-    <Typography variant="P12R" sx={{ color: tokens.color.fg.secondary }}>
-      {label}
-    </Typography>
+  <ResourceCardShell testId={testId}>
+    <Typography sx={statLabelSx}>{label}</Typography>
     <Box sx={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
-      <Typography variant="H3" component="p">
+      <Typography
+        sx={{
+          fontSize: '28px',
+          lineHeight: '36px',
+          fontWeight: 600,
+          color: tokens.color.fg.primary,
+        }}
+      >
         {value}
       </Typography>
-      <Typography variant="P10R" sx={{ color: tokens.color.fg.secondary }}>
-        {unit}
-      </Typography>
+      <Typography sx={statCaptionSx}>{unit}</Typography>
     </Box>
     <StackedBar
       requested={requested}
       allocatable={allocatable}
       overhead={overhead}
     />
-    <LegendItem
-      color={tokens.color.palette.blue300}
-      label={requestedLabel}
-      value={`${requested}%`}
-    />
-    <LegendItem
-      color={tokens.color.palette.grey200}
-      label={allocatableLabel}
-      value={`${allocatable}%`}
-    />
-    <LegendItem
-      color={tokens.color.palette.grey600}
-      label={overheadLabel}
-      value={`${overhead}%`}
-    />
-  </Box>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <LegendRow
+        color={tokens.color.palette.blue400}
+        label="Requested"
+        value={requested}
+      />
+      <LegendRow
+        color={tokens.color.palette.grey200}
+        label="Allocatable"
+        value={allocatable}
+      />
+      <LegendRow
+        color={tokens.color.palette.grey600}
+        label="Overhead"
+        value={overhead}
+      />
+    </Box>
+  </ResourceCardShell>
 );
 
+const EmptyStatCard = ({
+  label,
+  text,
+  testId,
+}: {
+  label: string;
+  text: string;
+  testId: string;
+}) => (
+  <ResourceCardShell testId={testId}>
+    <Typography sx={statLabelSx}>{label}</Typography>
+    <Box
+      sx={{
+        flex: 1,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '12px',
+        textAlign: 'center',
+      }}
+    >
+      <HexIcon size={34} testId="resource-hex-icon" />
+      <Typography sx={statCaptionSx}>{text}</Typography>
+    </Box>
+  </ResourceCardShell>
+);
+
+const StorageStatCard = ({ node }: { node: CastNode }) => {
+  const storage = node.resources.storage;
+  if (!storage) {
+    return (
+      <EmptyStatCard
+        label="Storage"
+        text="No storage stats for this node"
+        testId="resource-storage"
+      />
+    );
+  }
+  return (
+    <StatCard
+      label="Storage"
+      value={String(storage.provisionedGib)}
+      unit="GiB provisioned"
+      requested={storage.usedPercent}
+      allocatable={100 - storage.usedPercent}
+      overhead={0}
+      testId="resource-storage"
+    />
+  );
+};
+
 const ResourcesCard = ({ node }: { node: CastNode }) => {
-  const { cpu, memory, storage, gpuCount } = node.resources;
+  const { cpu, memory, gpuCount } = node.resources;
 
   return (
-    <SurfaceCard title="Resources" padding="0" testId="node-resources">
+    <SurfaceCard
+      title="Resources"
+      padding="16px 16px 32px"
+      testId="node-resources"
+    >
       <Box
         sx={{
           display: 'grid',
@@ -255,89 +373,45 @@ const ResourcesCard = ({ node }: { node: CastNode }) => {
             sm: 'repeat(2, 1fr)',
             lg: 'repeat(4, 1fr)',
           },
-          '& > *:not(:last-of-type)': {
-            borderRight: {
-              lg: `1px solid ${tokens.color.border.neutralSubtle}`,
-            },
-            borderBottom: {
-              xs: `1px solid ${tokens.color.border.neutralSubtle}`,
-              lg: 'none',
-            },
-          },
+          gap: '16px',
         }}
       >
-        <ResourceColumn
+        <StatCard
           label="CPU"
           value={String(cpu.provisioned)}
           unit="cpu provisioned"
           requested={cpu.requestedPercent}
           allocatable={cpu.allocatablePercent}
           overhead={cpu.overheadPercent}
-          requestedLabel="Requested"
-          allocatableLabel="Allocatable"
-          overheadLabel="Overhead"
           testId="resource-cpu"
         />
-        <ResourceColumn
+        <StatCard
           label="GiB"
           value={String(memory.provisionedGib)}
           unit="GiB provisioned"
           requested={memory.requestedPercent}
           allocatable={memory.allocatablePercent}
           overhead={memory.overheadPercent}
-          requestedLabel="Requested"
-          allocatableLabel="Allocatable"
-          overheadLabel="Overhead"
           testId="resource-memory"
         />
-        <Box sx={{ padding: '16px 20px' }}>
-          <Typography variant="P12R" sx={{ color: 'text.secondary' }}>
-            Storage
-          </Typography>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              minHeight: 120,
-              color: tokens.color.fg.secondary,
-              textAlign: 'center',
-            }}
-          >
-            <Icons.HardDrives size={20} aria-hidden="true" />
-            <Typography variant="P12R">
-              {storage
-                ? `${storage.provisionedGib} GiB · ${storage.usedPercent}% used`
-                : 'No storage stats for this node'}
-            </Typography>
-          </Box>
-        </Box>
-        <Box sx={{ padding: '16px 20px' }}>
-          <Typography variant="P12R" sx={{ color: 'text.secondary' }}>
-            GPU
-          </Typography>
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              minHeight: 120,
-              color: tokens.color.fg.secondary,
-              textAlign: 'center',
-            }}
-          >
-            <Icons.Cpu size={20} aria-hidden="true" />
-            <Typography variant="P12R">
-              {gpuCount > 0
-                ? `${gpuCount} GPU${gpuCount === 1 ? '' : 's'} on this node`
-                : 'No GPU on this node'}
-            </Typography>
-          </Box>
-        </Box>
+        <StorageStatCard node={node} />
+        {gpuCount > 0 ? (
+          <StatCard
+            label="GPU"
+            value={String(gpuCount)}
+            unit={`GPU${gpuCount === 1 ? '' : 's'} provisioned`}
+            requested={0}
+            allocatable={100}
+            overhead={0}
+            testId="resource-gpu"
+          />
+        ) : (
+          <EmptyStatCard
+            label="GPU"
+            text="No GPU on this node"
+            testId="resource-gpu"
+          />
+        )}
       </Box>
     </SurfaceCard>
   );
@@ -352,14 +426,14 @@ const PriceMetric = ({
   value: string;
   suffix?: string;
 }) => (
-  <Box>
+  <Box sx={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
     <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
       <Typography
-        variant="P10B"
         sx={{
+          fontSize: '10px',
+          lineHeight: '12px',
+          fontWeight: 600,
           color: tokens.color.fg.secondary,
-          textTransform: 'uppercase',
-          letterSpacing: '0.04em',
         }}
       >
         {label}
@@ -371,13 +445,28 @@ const PriceMetric = ({
           aria-label={`${label} information`}
           sx={{ display: 'inline-flex', color: 'text.secondary' }}
         >
-          <Icons.Info size={10} aria-hidden="true" />
+          <Icons.Info size={12} aria-hidden="true" />
         </Box>
       </Tooltip>
     </Box>
     <Box sx={{ display: 'flex', alignItems: 'baseline', gap: '2px' }}>
-      <Typography variant="P16B">{value}</Typography>
-      <Typography variant="P10R" sx={{ color: 'text.secondary' }}>
+      <Typography
+        sx={{
+          fontSize: '14px',
+          lineHeight: '22px',
+          fontWeight: 600,
+          color: tokens.color.fg.primary,
+        }}
+      >
+        {value}
+      </Typography>
+      <Typography
+        sx={{
+          fontSize: '12px',
+          lineHeight: '18px',
+          color: tokens.color.fg.secondary,
+        }}
+      >
         {suffix}
       </Typography>
     </Box>
@@ -386,63 +475,69 @@ const PriceMetric = ({
 
 const PricingCard = ({ node }: { node: CastNode }) => {
   const { pricing } = node;
+  const dividerSx = { height: 40, alignSelf: 'center', margin: 0 } as const;
 
   return (
-    <SurfaceCard title="Pricing details" testId="node-pricing">
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: 'repeat(2, 1fr)',
-            lg: '1.1fr auto 1.1fr 1.1fr 1.1fr',
-          },
-          gap: '16px',
-          alignItems: 'end',
-        }}
-      >
-        <PriceMetric
-          label="Instance list price"
-          value={`$${pricing.listPricePerHour.toFixed(2)}`}
-        />
+    <SurfaceCard
+      title="Pricing details"
+      padding="16px 16px 32px"
+      testId="node-pricing"
+    >
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <Box
-          aria-hidden="true"
           sx={{
-            display: { xs: 'none', lg: 'flex' },
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: 24,
-            color: tokens.color.fg.secondary,
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '24px',
+            flexWrap: 'wrap',
           }}
         >
-          <Icons.ArrowRight size={16} />
+          <PriceMetric
+            label="INSTANCE LIST PRICE"
+            value={`$${pricing.listPricePerHour.toFixed(2)}`}
+          />
+          <Box
+            aria-hidden="true"
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              alignSelf: 'center',
+              height: 20,
+              color: tokens.color.fg.primary,
+            }}
+          >
+            <Icons.ArrowRight size={20} />
+          </Box>
+          <PriceMetric
+            label="INSTANCE EFFECTIVE PRICE"
+            value={`$${pricing.effectivePricePerHour.toFixed(2)}`}
+          />
+          <Divider orientation="vertical" flexItem sx={dividerSx} />
+          <PriceMetric
+            label="EFFECTIVE PER CPU"
+            value={`$${pricing.effectivePricePerCpu.toFixed(2)}`}
+          />
+          <Divider orientation="vertical" flexItem sx={dividerSx} />
+          <PriceMetric
+            label="EFFECTIVE PER GIB MEMORY"
+            value={`$${pricing.effectivePricePerGibMemory.toFixed(2)}`}
+          />
         </Box>
-        <PriceMetric
-          label="Instance effective price"
-          value={`$${pricing.effectivePricePerHour.toFixed(2)}`}
-        />
-        <PriceMetric
-          label="Effective per CPU"
-          value={`$${pricing.effectivePricePerCpu.toFixed(2)}`}
-        />
-        <PriceMetric
-          label="Effective per GiB memory"
-          value={`$${pricing.effectivePricePerGibMemory.toFixed(2)}`}
-        />
-      </Box>
-      <Divider sx={{ my: '16px' }} />
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '8px',
-          color: tokens.color.fg.secondary,
-        }}
-      >
-        <Icons.Sparkle size={16} aria-hidden="true" />
-        <Typography variant="P12R">
-          No discounts or commitments applied
-        </Typography>
+        <Divider />
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '12px',
+            padding: '16px 0',
+          }}
+        >
+          <HexIcon size={34} testId="pricing-hex-icon" />
+          <Typography sx={statCaptionSx}>
+            No discounts or commitments applied
+          </Typography>
+        </Box>
       </Box>
     </SurfaceCard>
   );
@@ -527,8 +622,9 @@ const WorkloadsCard = ({ node }: { node: CastNode }) => {
                     borderBottom: `1px solid ${tokens.color.border.neutral}`,
                     color: tokens.color.fg.secondary,
                     fontSize: '10px',
-                    fontWeight: 700,
-                    letterSpacing: '0.04em',
+                    lineHeight: '12px',
+                    fontWeight: 600,
+                    letterSpacing: 0,
                     textTransform: 'uppercase',
                     fontFamily: tokens.typography.fontFamilyBody,
                   }}

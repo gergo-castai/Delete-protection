@@ -25,6 +25,8 @@ export {
   notify,
 } from './components/Snackbar';
 export { SurfaceCard } from './components/SurfaceCard';
+export { HexIcon } from './components/HexIcon';
+export type { HexIconProps } from './components/HexIcon';
 export { EmptyState, FailedToLoad, Skeleton } from './components/Feedback';
 export { Icons } from './components/icons';
 
