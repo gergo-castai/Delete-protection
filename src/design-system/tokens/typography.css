@@ -1,0 +1,332 @@
+/* Typography classes — auto-generated. Do not edit manually. */
+/* Run `yarn tokens:build` to regenerate. */
+
+.typography-A1 {
+  font-family: var(--tokens-by-app-typography-a-1-font-family);
+  font-weight: var(--tokens-by-app-typography-a-1-font-weight);
+  font-size: var(--tokens-by-app-typography-a-1-font-size);
+  line-height: var(--tokens-by-app-typography-a-1-line-height);
+  letter-spacing: var(--tokens-by-app-typography-a-1-letter-spacing);
+}
+.typography-A2 {
+  font-family: var(--tokens-by-app-typography-a-2-font-family);
+  font-weight: var(--tokens-by-app-typography-a-2-font-weight);
+  font-size: var(--tokens-by-app-typography-a-2-font-size);
+  line-height: var(--tokens-by-app-typography-a-2-line-height);
+  letter-spacing: var(--tokens-by-app-typography-a-2-letter-spacing);
+}
+.typography-A3 {
+  font-family: var(--tokens-by-app-typography-a-3-font-family);
+  font-weight: var(--tokens-by-app-typography-a-3-font-weight);
+  font-size: var(--tokens-by-app-typography-a-3-font-size);
+  line-height: var(--tokens-by-app-typography-a-3-line-height);
+  letter-spacing: var(--tokens-by-app-typography-a-3-letter-spacing);
+}
+.typography-C12 {
+  font-family: var(--tokens-by-app-typography-c-12-font-family);
+  font-weight: var(--tokens-by-app-typography-c-12-font-weight);
+  font-size: var(--tokens-by-app-typography-c-12-font-size);
+  line-height: var(--tokens-by-app-typography-c-12-line-height);
+  letter-spacing: var(--tokens-by-app-typography-c-12-letter-spacing);
+}
+.typography-C14 {
+  font-family: var(--tokens-by-app-typography-c-14-font-family);
+  font-weight: var(--tokens-by-app-typography-c-14-font-weight);
+  font-size: var(--tokens-by-app-typography-c-14-font-size);
+  line-height: var(--tokens-by-app-typography-c-14-line-height);
+  letter-spacing: var(--tokens-by-app-typography-c-14-letter-spacing);
+}
+.typography-C16 {
+  font-family: var(--tokens-by-app-typography-c-16-font-family);
+  font-weight: var(--tokens-by-app-typography-c-16-font-weight);
+  font-size: var(--tokens-by-app-typography-c-16-font-size);
+  line-height: var(--tokens-by-app-typography-c-16-line-height);
+  letter-spacing: var(--tokens-by-app-typography-c-16-letter-spacing);
+}
+.typography-h1 {
+  font-family: var(--tokens-by-app-typography-h-1-font-family);
+  font-weight: var(--tokens-by-app-typography-h-1-font-weight);
+  font-size: var(--tokens-by-app-typography-h-1-font-size);
+  line-height: var(--tokens-by-app-typography-h-1-line-height);
+  letter-spacing: var(--tokens-by-app-typography-h-1-letter-spacing);
+}
+.typography-h2 {
+  font-family: var(--tokens-by-app-typography-h-2-font-family);
+  font-weight: var(--tokens-by-app-typography-h-2-font-weight);
+  font-size: var(--tokens-by-app-typography-h-2-font-size);
+  line-height: var(--tokens-by-app-typography-h-2-line-height);
+  letter-spacing: var(--tokens-by-app-typography-h-2-letter-spacing);
+}
+.typography-h3 {
+  font-family: var(--tokens-by-app-typography-h-3-font-family);
+  font-weight: var(--tokens-by-app-typography-h-3-font-weight);
+  font-size: var(--tokens-by-app-typography-h-3-font-size);
+  line-height: var(--tokens-by-app-typography-h-3-line-height);
+  letter-spacing: var(--tokens-by-app-typography-h-3-letter-spacing);
+}
+.typography-h4 {
+  font-family: var(--tokens-by-app-typography-h-4-font-family);
+  font-weight: var(--tokens-by-app-typography-h-4-font-weight);
+  font-size: var(--tokens-by-app-typography-h-4-font-size);
+  line-height: var(--tokens-by-app-typography-h-4-line-height);
+  letter-spacing: var(--tokens-by-app-typography-h-4-letter-spacing);
+}
+.typography-h5 {
+  font-family: var(--tokens-by-app-typography-h-5-font-family);
+  font-weight: var(--tokens-by-app-typography-h-5-font-weight);
+  font-size: var(--tokens-by-app-typography-h-5-font-size);
+  line-height: var(--tokens-by-app-typography-h-5-line-height);
+  letter-spacing: var(--tokens-by-app-typography-h-5-letter-spacing);
+}
+.typography-h6 {
+  font-family: var(--tokens-by-app-typography-h-6-font-family);
+  font-weight: var(--tokens-by-app-typography-h-6-font-weight);
+  font-size: var(--tokens-by-app-typography-h-6-font-size);
+  line-height: var(--tokens-by-app-typography-h-6-line-height);
+  letter-spacing: var(--tokens-by-app-typography-h-6-letter-spacing);
+}
+.typography-L10B {
+  font-family: var(--tokens-by-app-typography-l-10-b-font-family);
+  font-weight: var(--tokens-by-app-typography-l-10-b-font-weight);
+  font-size: var(--tokens-by-app-typography-l-10-b-font-size);
+  line-height: var(--tokens-by-app-typography-l-10-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-10-b-letter-spacing);
+}
+.typography-L10M {
+  font-family: var(--tokens-by-app-typography-l-10-m-font-family);
+  font-weight: var(--tokens-by-app-typography-l-10-m-font-weight);
+  font-size: var(--tokens-by-app-typography-l-10-m-font-size);
+  line-height: var(--tokens-by-app-typography-l-10-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-10-m-letter-spacing);
+}
+.typography-L10R {
+  font-family: var(--tokens-by-app-typography-l-10-r-font-family);
+  font-weight: var(--tokens-by-app-typography-l-10-r-font-weight);
+  font-size: var(--tokens-by-app-typography-l-10-r-font-size);
+  line-height: var(--tokens-by-app-typography-l-10-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-10-r-letter-spacing);
+}
+.typography-L12B {
+  font-family: var(--tokens-by-app-typography-l-12-b-font-family);
+  font-weight: var(--tokens-by-app-typography-l-12-b-font-weight);
+  font-size: var(--tokens-by-app-typography-l-12-b-font-size);
+  line-height: var(--tokens-by-app-typography-l-12-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-12-b-letter-spacing);
+}
+.typography-L12M {
+  font-family: var(--tokens-by-app-typography-l-12-m-font-family);
+  font-weight: var(--tokens-by-app-typography-l-12-m-font-weight);
+  font-size: var(--tokens-by-app-typography-l-12-m-font-size);
+  line-height: var(--tokens-by-app-typography-l-12-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-12-m-letter-spacing);
+}
+.typography-L12R {
+  font-family: var(--tokens-by-app-typography-l-12-r-font-family);
+  font-weight: var(--tokens-by-app-typography-l-12-r-font-weight);
+  font-size: var(--tokens-by-app-typography-l-12-r-font-size);
+  line-height: var(--tokens-by-app-typography-l-12-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-12-r-letter-spacing);
+}
+.typography-L14B {
+  font-family: var(--tokens-by-app-typography-l-14-b-font-family);
+  font-weight: var(--tokens-by-app-typography-l-14-b-font-weight);
+  font-size: var(--tokens-by-app-typography-l-14-b-font-size);
+  line-height: var(--tokens-by-app-typography-l-14-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-14-b-letter-spacing);
+}
+.typography-L14M {
+  font-family: var(--tokens-by-app-typography-l-14-m-font-family);
+  font-weight: var(--tokens-by-app-typography-l-14-m-font-weight);
+  font-size: var(--tokens-by-app-typography-l-14-m-font-size);
+  line-height: var(--tokens-by-app-typography-l-14-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-14-m-letter-spacing);
+}
+.typography-L14R {
+  font-family: var(--tokens-by-app-typography-l-14-r-font-family);
+  font-weight: var(--tokens-by-app-typography-l-14-r-font-weight);
+  font-size: var(--tokens-by-app-typography-l-14-r-font-size);
+  line-height: var(--tokens-by-app-typography-l-14-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-14-r-letter-spacing);
+}
+.typography-L8M {
+  font-family: var(--tokens-by-app-typography-l-8-m-font-family);
+  font-weight: var(--tokens-by-app-typography-l-8-m-font-weight);
+  font-size: var(--tokens-by-app-typography-l-8-m-font-size);
+  line-height: var(--tokens-by-app-typography-l-8-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-l-8-m-letter-spacing);
+}
+.typography-metriclg {
+  font-family: var(--tokens-by-app-typography-metric-lg-font-family);
+  font-weight: var(--tokens-by-app-typography-metric-lg-font-weight);
+  font-size: var(--tokens-by-app-typography-metric-lg-font-size);
+  line-height: var(--tokens-by-app-typography-metric-lg-line-height);
+  letter-spacing: var(--tokens-by-app-typography-metric-lg-letter-spacing);
+}
+.typography-metricmd {
+  font-family: var(--tokens-by-app-typography-metric-md-font-family);
+  font-weight: var(--tokens-by-app-typography-metric-md-font-weight);
+  font-size: var(--tokens-by-app-typography-metric-md-font-size);
+  line-height: var(--tokens-by-app-typography-metric-md-line-height);
+  letter-spacing: var(--tokens-by-app-typography-metric-md-letter-spacing);
+}
+.typography-metricsm {
+  font-family: var(--tokens-by-app-typography-metric-sm-font-family);
+  font-weight: var(--tokens-by-app-typography-metric-sm-font-weight);
+  font-size: var(--tokens-by-app-typography-metric-sm-font-size);
+  line-height: var(--tokens-by-app-typography-metric-sm-line-height);
+  letter-spacing: var(--tokens-by-app-typography-metric-sm-letter-spacing);
+}
+.typography-metricxs {
+  font-family: var(--tokens-by-app-typography-metric-xs-font-family);
+  font-weight: var(--tokens-by-app-typography-metric-xs-font-weight);
+  font-size: var(--tokens-by-app-typography-metric-xs-font-size);
+  line-height: var(--tokens-by-app-typography-metric-xs-line-height);
+  letter-spacing: var(--tokens-by-app-typography-metric-xs-letter-spacing);
+}
+.typography-P10B {
+  font-family: var(--tokens-by-app-typography-p-10-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-10-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-10-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-10-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-10-b-letter-spacing);
+}
+.typography-P10M {
+  font-family: var(--tokens-by-app-typography-p-10-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-10-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-10-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-10-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-10-m-letter-spacing);
+}
+.typography-P10R {
+  font-family: var(--tokens-by-app-typography-p-10-r-font-family);
+  font-weight: var(--tokens-by-app-typography-p-10-r-font-weight);
+  font-size: var(--tokens-by-app-typography-p-10-r-font-size);
+  line-height: var(--tokens-by-app-typography-p-10-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-10-r-letter-spacing);
+}
+.typography-P12B {
+  font-family: var(--tokens-by-app-typography-p-12-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-12-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-12-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-12-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-12-b-letter-spacing);
+}
+.typography-P12M {
+  font-family: var(--tokens-by-app-typography-p-12-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-12-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-12-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-12-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-12-m-letter-spacing);
+}
+.typography-P12R {
+  font-family: var(--tokens-by-app-typography-p-12-r-font-family);
+  font-weight: var(--tokens-by-app-typography-p-12-r-font-weight);
+  font-size: var(--tokens-by-app-typography-p-12-r-font-size);
+  line-height: var(--tokens-by-app-typography-p-12-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-12-r-letter-spacing);
+}
+.typography-P14B {
+  font-family: var(--tokens-by-app-typography-p-14-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-14-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-14-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-14-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-14-b-letter-spacing);
+}
+.typography-P14M {
+  font-family: var(--tokens-by-app-typography-p-14-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-14-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-14-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-14-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-14-m-letter-spacing);
+}
+.typography-P14R {
+  font-family: var(--tokens-by-app-typography-p-14-r-font-family);
+  font-weight: var(--tokens-by-app-typography-p-14-r-font-weight);
+  font-size: var(--tokens-by-app-typography-p-14-r-font-size);
+  line-height: var(--tokens-by-app-typography-p-14-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-14-r-letter-spacing);
+}
+.typography-P16B {
+  font-family: var(--tokens-by-app-typography-p-16-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-16-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-16-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-16-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-16-b-letter-spacing);
+}
+.typography-P16M {
+  font-family: var(--tokens-by-app-typography-p-16-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-16-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-16-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-16-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-16-m-letter-spacing);
+}
+.typography-P16R {
+  font-family: var(--tokens-by-app-typography-p-16-r-font-family);
+  font-weight: var(--tokens-by-app-typography-p-16-r-font-weight);
+  font-size: var(--tokens-by-app-typography-p-16-r-font-size);
+  line-height: var(--tokens-by-app-typography-p-16-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-16-r-letter-spacing);
+}
+.typography-P18B {
+  font-family: var(--tokens-by-app-typography-p-18-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-18-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-18-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-18-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-18-b-letter-spacing);
+}
+.typography-P18M {
+  font-family: var(--tokens-by-app-typography-p-18-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-18-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-18-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-18-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-18-m-letter-spacing);
+}
+.typography-P18R {
+  font-family: var(--tokens-by-app-typography-p-18-r-font-family);
+  font-weight: var(--tokens-by-app-typography-p-18-r-font-weight);
+  font-size: var(--tokens-by-app-typography-p-18-r-font-size);
+  line-height: var(--tokens-by-app-typography-p-18-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-18-r-letter-spacing);
+}
+.typography-P20B {
+  font-family: var(--tokens-by-app-typography-p-20-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-20-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-20-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-20-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-20-b-letter-spacing);
+}
+.typography-P20M {
+  font-family: var(--tokens-by-app-typography-p-20-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-20-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-20-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-20-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-20-m-letter-spacing);
+}
+.typography-P20R {
+  font-family: var(--tokens-by-app-typography-p-20-r-font-family);
+  font-weight: var(--tokens-by-app-typography-p-20-r-font-weight);
+  font-size: var(--tokens-by-app-typography-p-20-r-font-size);
+  line-height: var(--tokens-by-app-typography-p-20-r-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-20-r-letter-spacing);
+}
+.typography-P40B {
+  font-family: var(--tokens-by-app-typography-p-40-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-40-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-40-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-40-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-40-b-letter-spacing);
+}
+.typography-P8B {
+  font-family: var(--tokens-by-app-typography-p-8-b-font-family);
+  font-weight: var(--tokens-by-app-typography-p-8-b-font-weight);
+  font-size: var(--tokens-by-app-typography-p-8-b-font-size);
+  line-height: var(--tokens-by-app-typography-p-8-b-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-8-b-letter-spacing);
+}
+.typography-P8M {
+  font-family: var(--tokens-by-app-typography-p-8-m-font-family);
+  font-weight: var(--tokens-by-app-typography-p-8-m-font-weight);
+  font-size: var(--tokens-by-app-typography-p-8-m-font-size);
+  line-height: var(--tokens-by-app-typography-p-8-m-line-height);
+  letter-spacing: var(--tokens-by-app-typography-p-8-m-letter-spacing);
+}

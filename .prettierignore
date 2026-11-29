@@ -1,0 +1,5 @@
+dist
+coverage
+node_modules
+.artifacts
+src/design-system/tokens/*.css

@@ -1,0 +1,344 @@
+/* This file is auto-generated. Do not edit manually. */
+/* Run `yarn tokens:build` to regenerate. */
+
+:root {
+  --tokens-by-app-font-family-body: Poppins, sans-serif;
+  --tokens-by-app-font-family-label: Poppins, sans-serif;
+  --tokens-by-app-font-family-code: Space Mono, monospace;
+  --tokens-by-app-font-family-metric: Bai Jamjuree, sans-serif;
+  --tokens-by-app-font-family-heading: Bai Jamjuree, sans-serif;
+  --tokens-by-app-radius-xs: 2px;
+  --tokens-by-app-radius-sm: 4px;
+  --tokens-by-app-radius-md: 4px;
+  --tokens-by-app-radius-lg: 4px;
+  --tokens-by-app-radius-full: 999px;
+  --tokens-by-app-typography-p-12-r-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-12-r-font-weight: 400;
+  --tokens-by-app-typography-p-12-r-font-size: 12px;
+  --tokens-by-app-typography-p-12-r-line-height: 18px;
+  --tokens-by-app-typography-p-12-r-letter-spacing: 0px;
+  --tokens-by-app-typography-p-12-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-12-m-font-weight: 500;
+  --tokens-by-app-typography-p-12-m-font-size: 12px;
+  --tokens-by-app-typography-p-12-m-line-height: 18px;
+  --tokens-by-app-typography-p-12-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-12-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-12-b-font-weight: 700;
+  --tokens-by-app-typography-p-12-b-font-size: 12px;
+  --tokens-by-app-typography-p-12-b-line-height: 18px;
+  --tokens-by-app-typography-p-12-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-8-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-8-b-font-weight: 700;
+  --tokens-by-app-typography-p-8-b-font-size: 8px;
+  --tokens-by-app-typography-p-8-b-line-height: 10px;
+  --tokens-by-app-typography-p-8-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-8-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-8-m-font-weight: 500;
+  --tokens-by-app-typography-p-8-m-font-size: 8px;
+  --tokens-by-app-typography-p-8-m-line-height: 12px;
+  --tokens-by-app-typography-p-8-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-10-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-10-b-font-weight: 700;
+  --tokens-by-app-typography-p-10-b-font-size: 10px;
+  --tokens-by-app-typography-p-10-b-line-height: 16px;
+  --tokens-by-app-typography-p-10-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-10-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-10-m-font-weight: 500;
+  --tokens-by-app-typography-p-10-m-font-size: 10px;
+  --tokens-by-app-typography-p-10-m-line-height: 16px;
+  --tokens-by-app-typography-p-10-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-10-r-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-10-r-font-weight: 400;
+  --tokens-by-app-typography-p-10-r-font-size: 10px;
+  --tokens-by-app-typography-p-10-r-line-height: 16px;
+  --tokens-by-app-typography-p-10-r-letter-spacing: 0px;
+  --tokens-by-app-typography-p-14-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-14-b-font-weight: 700;
+  --tokens-by-app-typography-p-14-b-font-size: 14px;
+  --tokens-by-app-typography-p-14-b-line-height: 22px;
+  --tokens-by-app-typography-p-14-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-14-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-14-m-font-weight: 500;
+  --tokens-by-app-typography-p-14-m-font-size: 14px;
+  --tokens-by-app-typography-p-14-m-line-height: 22px;
+  --tokens-by-app-typography-p-14-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-14-r-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-14-r-font-weight: 400;
+  --tokens-by-app-typography-p-14-r-font-size: 14px;
+  --tokens-by-app-typography-p-14-r-line-height: 22px;
+  --tokens-by-app-typography-p-14-r-letter-spacing: 0px;
+  --tokens-by-app-typography-p-16-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-16-b-font-weight: 700;
+  --tokens-by-app-typography-p-16-b-font-size: 16px;
+  --tokens-by-app-typography-p-16-b-line-height: 24px;
+  --tokens-by-app-typography-p-16-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-16-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-16-m-font-weight: 500;
+  --tokens-by-app-typography-p-16-m-font-size: 16px;
+  --tokens-by-app-typography-p-16-m-line-height: 24px;
+  --tokens-by-app-typography-p-16-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-16-r-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-16-r-font-weight: 400;
+  --tokens-by-app-typography-p-16-r-font-size: 16px;
+  --tokens-by-app-typography-p-16-r-line-height: 24px;
+  --tokens-by-app-typography-p-16-r-letter-spacing: 0px;
+  --tokens-by-app-typography-p-18-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-18-b-font-weight: 700;
+  --tokens-by-app-typography-p-18-b-font-size: 18px;
+  --tokens-by-app-typography-p-18-b-line-height: 26px;
+  --tokens-by-app-typography-p-18-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-18-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-18-m-font-weight: 500;
+  --tokens-by-app-typography-p-18-m-font-size: 18px;
+  --tokens-by-app-typography-p-18-m-line-height: 26px;
+  --tokens-by-app-typography-p-18-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-18-r-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-18-r-font-weight: 400;
+  --tokens-by-app-typography-p-18-r-font-size: 18px;
+  --tokens-by-app-typography-p-18-r-line-height: 26px;
+  --tokens-by-app-typography-p-18-r-letter-spacing: 0px;
+  --tokens-by-app-typography-p-20-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-20-b-font-weight: 700;
+  --tokens-by-app-typography-p-20-b-font-size: 20px;
+  --tokens-by-app-typography-p-20-b-line-height: 28px;
+  --tokens-by-app-typography-p-20-b-letter-spacing: 0px;
+  --tokens-by-app-typography-p-20-m-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-20-m-font-weight: 500;
+  --tokens-by-app-typography-p-20-m-font-size: 20px;
+  --tokens-by-app-typography-p-20-m-line-height: 28px;
+  --tokens-by-app-typography-p-20-m-letter-spacing: 0px;
+  --tokens-by-app-typography-p-20-r-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-20-r-font-weight: 400;
+  --tokens-by-app-typography-p-20-r-font-size: 20px;
+  --tokens-by-app-typography-p-20-r-line-height: 28px;
+  --tokens-by-app-typography-p-20-r-letter-spacing: 0px;
+  --tokens-by-app-typography-p-40-b-font-family: var(
+    --tokens-by-app-font-family-body
+  );
+  --tokens-by-app-typography-p-40-b-font-weight: 700;
+  --tokens-by-app-typography-p-40-b-font-size: 40px;
+  --tokens-by-app-typography-p-40-b-line-height: 52px;
+  --tokens-by-app-typography-p-40-b-letter-spacing: 0px;
+  --tokens-by-app-typography-l-8-m-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-8-m-font-weight: 500;
+  --tokens-by-app-typography-l-8-m-font-size: 8px;
+  --tokens-by-app-typography-l-8-m-line-height: 12px;
+  --tokens-by-app-typography-l-8-m-letter-spacing: 0.5px;
+  --tokens-by-app-typography-l-10-b-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-10-b-font-weight: 700;
+  --tokens-by-app-typography-l-10-b-font-size: 10px;
+  --tokens-by-app-typography-l-10-b-line-height: 12px;
+  --tokens-by-app-typography-l-10-b-letter-spacing: 0.5px;
+  --tokens-by-app-typography-l-10-m-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-10-m-font-weight: 500;
+  --tokens-by-app-typography-l-10-m-font-size: 10px;
+  --tokens-by-app-typography-l-10-m-line-height: 12px;
+  --tokens-by-app-typography-l-10-m-letter-spacing: 0.5px;
+  --tokens-by-app-typography-l-10-r-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-10-r-font-weight: 400;
+  --tokens-by-app-typography-l-10-r-font-size: 10px;
+  --tokens-by-app-typography-l-10-r-line-height: 12px;
+  --tokens-by-app-typography-l-10-r-letter-spacing: 0.5px;
+  --tokens-by-app-typography-l-12-b-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-12-b-font-weight: 700;
+  --tokens-by-app-typography-l-12-b-font-size: 12px;
+  --tokens-by-app-typography-l-12-b-line-height: 18px;
+  --tokens-by-app-typography-l-12-b-letter-spacing: 1px;
+  --tokens-by-app-typography-l-12-m-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-12-m-font-weight: 500;
+  --tokens-by-app-typography-l-12-m-font-size: 12px;
+  --tokens-by-app-typography-l-12-m-line-height: 18px;
+  --tokens-by-app-typography-l-12-m-letter-spacing: 1px;
+  --tokens-by-app-typography-l-12-r-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-12-r-font-weight: 400;
+  --tokens-by-app-typography-l-12-r-font-size: 12px;
+  --tokens-by-app-typography-l-12-r-line-height: 18px;
+  --tokens-by-app-typography-l-12-r-letter-spacing: 1px;
+  --tokens-by-app-typography-l-14-b-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-14-b-font-weight: 700;
+  --tokens-by-app-typography-l-14-b-font-size: 14px;
+  --tokens-by-app-typography-l-14-b-line-height: 20px;
+  --tokens-by-app-typography-l-14-b-letter-spacing: 1px;
+  --tokens-by-app-typography-l-14-m-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-14-m-font-weight: 500;
+  --tokens-by-app-typography-l-14-m-font-size: 14px;
+  --tokens-by-app-typography-l-14-m-line-height: 20px;
+  --tokens-by-app-typography-l-14-m-letter-spacing: 1px;
+  --tokens-by-app-typography-l-14-r-font-family: var(
+    --tokens-by-app-font-family-label
+  );
+  --tokens-by-app-typography-l-14-r-font-weight: 400;
+  --tokens-by-app-typography-l-14-r-font-size: 14px;
+  --tokens-by-app-typography-l-14-r-line-height: 20px;
+  --tokens-by-app-typography-l-14-r-letter-spacing: 1px;
+  --tokens-by-app-typography-c-12-font-family: var(
+    --tokens-by-app-font-family-code
+  );
+  --tokens-by-app-typography-c-12-font-weight: 400;
+  --tokens-by-app-typography-c-12-font-size: 12px;
+  --tokens-by-app-typography-c-12-line-height: 18px;
+  --tokens-by-app-typography-c-12-letter-spacing: 0px;
+  --tokens-by-app-typography-c-14-font-family: var(
+    --tokens-by-app-font-family-code
+  );
+  --tokens-by-app-typography-c-14-font-weight: 400;
+  --tokens-by-app-typography-c-14-font-size: 14px;
+  --tokens-by-app-typography-c-14-line-height: 20px;
+  --tokens-by-app-typography-c-14-letter-spacing: 0px;
+  --tokens-by-app-typography-c-16-font-family: var(
+    --tokens-by-app-font-family-code
+  );
+  --tokens-by-app-typography-c-16-font-weight: 400;
+  --tokens-by-app-typography-c-16-font-size: 16px;
+  --tokens-by-app-typography-c-16-line-height: 24px;
+  --tokens-by-app-typography-c-16-letter-spacing: 0px;
+  --tokens-by-app-typography-metric-lg-font-family: var(
+    --tokens-by-app-font-family-metric
+  );
+  --tokens-by-app-typography-metric-lg-font-weight: 900;
+  --tokens-by-app-typography-metric-lg-font-size: 24px;
+  --tokens-by-app-typography-metric-lg-line-height: 32px;
+  --tokens-by-app-typography-metric-lg-letter-spacing: 0px;
+  --tokens-by-app-typography-metric-md-font-family: var(
+    --tokens-by-app-font-family-metric
+  );
+  --tokens-by-app-typography-metric-md-font-weight: 900;
+  --tokens-by-app-typography-metric-md-font-size: 20px;
+  --tokens-by-app-typography-metric-md-line-height: 28px;
+  --tokens-by-app-typography-metric-md-letter-spacing: 0px;
+  --tokens-by-app-typography-metric-sm-font-family: var(
+    --tokens-by-app-font-family-metric
+  );
+  --tokens-by-app-typography-metric-sm-font-weight: 900;
+  --tokens-by-app-typography-metric-sm-font-size: 16px;
+  --tokens-by-app-typography-metric-sm-line-height: 24px;
+  --tokens-by-app-typography-metric-sm-letter-spacing: 0px;
+  --tokens-by-app-typography-metric-xs-font-family: var(
+    --tokens-by-app-font-family-metric
+  );
+  --tokens-by-app-typography-metric-xs-font-weight: 900;
+  --tokens-by-app-typography-metric-xs-font-size: 14px;
+  --tokens-by-app-typography-metric-xs-line-height: 22px;
+  --tokens-by-app-typography-metric-xs-letter-spacing: 0px;
+  --tokens-by-app-typography-h-1-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-h-1-font-weight: 900;
+  --tokens-by-app-typography-h-1-font-size: 40px;
+  --tokens-by-app-typography-h-1-line-height: 52px;
+  --tokens-by-app-typography-h-1-letter-spacing: 0px;
+  --tokens-by-app-typography-h-2-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-h-2-font-weight: 900;
+  --tokens-by-app-typography-h-2-font-size: 36px;
+  --tokens-by-app-typography-h-2-line-height: 44px;
+  --tokens-by-app-typography-h-2-letter-spacing: 0px;
+  --tokens-by-app-typography-h-3-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-h-3-font-weight: 900;
+  --tokens-by-app-typography-h-3-font-size: 28px;
+  --tokens-by-app-typography-h-3-line-height: 36px;
+  --tokens-by-app-typography-h-3-letter-spacing: 0px;
+  --tokens-by-app-typography-h-4-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-h-4-font-weight: 900;
+  --tokens-by-app-typography-h-4-font-size: 24px;
+  --tokens-by-app-typography-h-4-line-height: 32px;
+  --tokens-by-app-typography-h-4-letter-spacing: 0px;
+  --tokens-by-app-typography-h-5-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-h-5-font-weight: 900;
+  --tokens-by-app-typography-h-5-font-size: 20px;
+  --tokens-by-app-typography-h-5-line-height: 28px;
+  --tokens-by-app-typography-h-5-letter-spacing: 0px;
+  --tokens-by-app-typography-h-6-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-h-6-font-weight: 900;
+  --tokens-by-app-typography-h-6-font-size: 16px;
+  --tokens-by-app-typography-h-6-line-height: 24px;
+  --tokens-by-app-typography-h-6-letter-spacing: 0px;
+  --tokens-by-app-typography-a-1-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-a-1-font-weight: 900;
+  --tokens-by-app-typography-a-1-font-size: 14px;
+  --tokens-by-app-typography-a-1-line-height: 22px;
+  --tokens-by-app-typography-a-1-letter-spacing: 0px;
+  --tokens-by-app-typography-a-2-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-a-2-font-weight: 900;
+  --tokens-by-app-typography-a-2-font-size: 12px;
+  --tokens-by-app-typography-a-2-line-height: 18px;
+  --tokens-by-app-typography-a-2-letter-spacing: 0px;
+  --tokens-by-app-typography-a-3-font-family: var(
+    --tokens-by-app-font-family-heading
+  );
+  --tokens-by-app-typography-a-3-font-weight: 900;
+  --tokens-by-app-typography-a-3-font-size: 10px;
+  --tokens-by-app-typography-a-3-line-height: 15px;
+  --tokens-by-app-typography-a-3-letter-spacing: 0px;
+}
