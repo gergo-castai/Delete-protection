@@ -205,6 +205,48 @@ const clickMenuItem = async (text) => {
   await sleep(300);
 };
 
+const measureDialog = (testId) =>
+  evaluate(`(() => {
+    const root = document.querySelector('[data-testid="${testId}"]');
+    const paper = root && (root.querySelector('.MuiDialog-paper') || root);
+    if (!paper) return null;
+    const height = (selector) => {
+      const el = paper.querySelector(selector);
+      return el ? Math.round(el.getBoundingClientRect().height) : null;
+    };
+    const style = (selector, prop) => {
+      const el = paper.querySelector(selector);
+      return el ? getComputedStyle(el)[prop] : null;
+    };
+    return {
+      dialog: Math.round(paper.getBoundingClientRect().height),
+      width: Math.round(paper.getBoundingClientRect().width),
+      header: height('header'),
+      footer: height('footer'),
+      banner: height('[data-testid$="-banner"]'),
+      impact: height('[data-testid$="-impact-card"]'),
+      contentPadding: style('.MuiDialogContent-root', 'padding'),
+      headerPadding: style('header', 'padding'),
+      footerPadding: style('footer', 'padding'),
+      footerGap: style('footer', 'gap'),
+    };
+  })()`);
+
+const expectDialogMetrics = async (testId, expected, label) => {
+  const metrics = await measureDialog(testId);
+  if (!metrics) throw new Error(`${label}: dialog not found`);
+  for (const [key, value] of Object.entries(expected)) {
+    const actual = metrics[key];
+    if (key.endsWith('Padding') || key.endsWith('Gap')) {
+      if (actual !== value)
+        throw new Error(`${label}: ${key} = ${actual}, expected ${value}`);
+    } else if (typeof value === 'number' && Math.abs(actual - value) > 1) {
+      throw new Error(`${label}: ${key} = ${actual}, expected ${value}`);
+    }
+  }
+  return metrics;
+};
+
 const step = async (name, fn) => {
   try {
     await fn();
@@ -363,6 +405,18 @@ await step(
     if (!banner.includes('The autoscaler may remove this node')) {
       throw new Error('disable dialog is missing the autoscaler warning');
     }
+    await expectDialogMetrics(
+      'disable-delete-protection-dialog',
+      {
+        dialog: 380,
+        width: 560,
+        header: 84,
+        footer: 72,
+        banner: 82,
+        impact: 126,
+      },
+      'disable dialog'
+    );
     await shot('04-disable-dialog');
     await click('[data-testid="confirm-disable-delete-protection"]');
     await waitFor(

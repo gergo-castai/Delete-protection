@@ -5,6 +5,7 @@ import { Box, Dialog as MuiDialog, DialogContent } from '@mui/material';
 
 import { IconButton } from './IconButton';
 import { Icons } from './icons';
+import { Typography } from './Typography';
 import { tokens } from '../tokens';
 
 export type DialogProps = {
@@ -34,16 +35,25 @@ export const CloseDialogButton = ({
     onClick={onClick}
     disabled={disabled}
     testId="dialog-close-button"
-    sx={{ position: 'absolute', top: 20, right: 20 }}
+    sx={{
+      position: 'absolute',
+      top: 16,
+      right: 16,
+      width: 28,
+      height: 28,
+    }}
   >
     <Icons.X size={16} weight="bold" />
   </IconButton>
 );
 
 /**
- * Dialog shell mirroring `DialogV2` from the Cast design system:
- * header (title + metadata + close), scrollable body and a footer with
- * right-aligned actions.
+ * Dialog shell mirroring `DialogV2` from the Cast design system.
+ *
+ * Metrics follow the design frames: 560px wide, 10px radius, 84px header
+ * (16/16/16/24 padding, 20/28 title + 24px metadata), content with 24px
+ * horizontal padding and 16px gaps, and a 72px footer (20/24 padding,
+ * 12px gap between actions).
  */
 export const Dialog = ({
   open,
@@ -75,13 +85,12 @@ export const Dialog = ({
       PaperProps={{
         sx: {
           width,
-          maxWidth: `calc(100vw - 32px)`,
+          maxWidth: 'calc(100vw - 32px)',
           margin: '32px 16px',
           borderRadius: '10px',
-          border: `1px solid ${tokens.color.border.neutral}`,
           backgroundColor: tokens.color.bg.surface,
           backgroundImage: 'none',
-          boxShadow: tokens.shadow.dialog,
+          boxShadow: `inset 0 0 0 1px ${tokens.color.border.neutral}, ${tokens.shadow.dialog}`,
           overflow: 'hidden',
         },
       }}
@@ -100,46 +109,42 @@ export const Dialog = ({
           position: 'relative',
           display: 'flex',
           flexDirection: 'column',
-          gap: '4px',
-          padding: '20px 24px 0',
+          padding: '16px 16px 16px 24px',
         }}
       >
-        <Box
-          id={titleId}
-          component="h2"
-          sx={{
-            margin: 0,
-            paddingRight: '32px',
-            fontFamily: tokens.typography.fontFamilyHeading,
-            fontWeight: 900,
-            fontSize: '24px',
-            lineHeight: '32px',
-            color: tokens.color.fg.primary,
-          }}
-        >
-          {title}
-        </Box>
-        {metadata ? (
-          <Box
+        <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+          <Typography
+            id={titleId}
+            component="h2"
+            variant="P20B"
             sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              color: tokens.color.fg.secondary,
+              color: tokens.color.fg.primary,
+              paddingRight: '32px',
+              margin: 0,
             }}
           >
-            {metadata}
-          </Box>
-        ) : null}
+            {title}
+          </Typography>
+          {metadata ? (
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                minHeight: 24,
+                color: tokens.color.fg.secondary,
+              }}
+            >
+              {metadata}
+            </Box>
+          ) : null}
+        </Box>
         <CloseDialogButton onClick={onClose} disabled={busy} />
       </Box>
-      <DialogContent
-        sx={{
-          padding: '16px 24px 0',
-          overflowY: 'visible',
-        }}
-      >
-        {children}
+      <DialogContent sx={{ padding: '0 24px', overflowY: 'visible' }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {children}
+        </Box>
       </DialogContent>
       {footer ? (
         <Box
@@ -148,8 +153,8 @@ export const Dialog = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-end',
-            gap: '16px',
-            padding: '20px 24px 24px',
+            gap: '12px',
+            padding: '20px 24px',
           }}
           ref={initialFocusRef}
         >

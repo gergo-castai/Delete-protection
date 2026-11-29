@@ -14,6 +14,9 @@ export type ImpactCardProps = {
 /**
  * Bordered impact list used inside confirmation dialogs
  * ("Deleting this node will: …").
+ *
+ * Metrics from the design frames: 16px padding, 14/22 heading, 6px before the
+ * list, 12/18 items with 6px between rows, 7px bullet column + 8px gap.
  */
 export const ImpactCard = ({
   heading,
@@ -24,16 +27,19 @@ export const ImpactCard = ({
   <Box
     data-testid={testId}
     sx={{
-      border: `1px solid ${tokens.color.border.neutral}`,
       borderRadius: '6px',
-      padding: '12px 16px',
+      boxShadow: `inset 0 0 0 1px ${tokens.color.border.neutral}`,
+      padding: '16px',
       backgroundColor: tokens.color.bg.surface,
     }}
   >
-    <Typography variant="P16B" component="p" sx={{ marginBottom: '4px' }}>
+    <Typography variant="P14B" component="p">
       {heading}
     </Typography>
-    <Box component="ul" sx={{ margin: 0, padding: 0, listStyle: 'none' }}>
+    <Box
+      component="ul"
+      sx={{ margin: 0, marginTop: '6px', padding: 0, listStyle: 'none' }}
+    >
       {items.map((item) => (
         <Box
           component="li"
@@ -41,23 +47,27 @@ export const ImpactCard = ({
           sx={{
             display: 'flex',
             alignItems: 'flex-start',
-            gap: '12px',
-            padding: '4px 0',
+            gap: '8px',
+            marginBottom: '6px',
+            '&:last-of-type': { marginBottom: 0 },
           }}
         >
           <Box
             component="span"
             aria-hidden="true"
             sx={{
-              width: 4,
-              height: 4,
-              marginTop: '10px',
-              borderRadius: '50%',
-              backgroundColor: tokens.color.palette.grey400,
+              width: 7,
               flexShrink: 0,
+              fontFamily: tokens.typography.fontFamilyBody,
+              fontSize: '12px',
+              lineHeight: '18px',
+              color: tokens.color.fg.secondary,
+              textAlign: 'center',
             }}
-          />
-          <Typography variant="P14R" sx={{ color: tokens.color.fg.secondary }}>
+          >
+            •
+          </Box>
+          <Typography variant="P12R" sx={{ color: tokens.color.fg.secondary }}>
             {item}
           </Typography>
         </Box>

@@ -26,7 +26,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
           justifyContent: 'center',
           width: dimensions[size],
           height: dimensions[size],
-          borderRadius: tokens.radius.sm,
+          borderRadius: '5px',
           color: tokens.color.fg.secondary,
           transition:
             'background-color 120ms ease-in-out, color 120ms ease-in-out',

@@ -131,6 +131,8 @@ export const DeleteProtectedNodeDialog = ({
           sx={{
             display: 'flex',
             alignItems: 'center',
+            gap: '8px',
+            minHeight: 22,
             cursor: isBusy ? 'not-allowed' : 'pointer',
             color: tokens.color.fg.primary,
           }}

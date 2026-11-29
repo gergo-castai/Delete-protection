@@ -35,10 +35,10 @@ const bannerPalette: Record<
 };
 
 const bannerIcon: Record<BannerVariant, ReactNode> = {
-  warning: <Icons.Lock size={20} weight="regular" />,
-  info: <Icons.LockKey size={20} weight="regular" />,
-  success: <Icons.CheckCircle size={20} weight="regular" />,
-  error: <Icons.WarningCircle size={20} weight="regular" />,
+  warning: <Icons.Lock size={16} weight="regular" />,
+  info: <Icons.LockKey size={16} weight="regular" />,
+  success: <Icons.CheckCircle size={16} weight="regular" />,
+  error: <Icons.WarningCircle size={16} weight="regular" />,
 };
 
 export type BannerProps = {
@@ -50,8 +50,10 @@ export type BannerProps = {
 };
 
 /**
- * Inline alert ("Alert V2" in the design system): subtle status background,
- * status border, status icon and a bold title with supporting copy.
+ * Inline alert ("Alert V2" in the design system).
+ *
+ * Metrics from the design frames: 12px padding, 8px icon gap, 20px icon
+ * column, 14/22 semibold title and 12/18 body with no extra gap between them.
  */
 export const Banner = ({
   variant = 'info',
@@ -69,10 +71,12 @@ export const Banner = ({
       sx={{
         display: 'flex',
         alignItems: 'flex-start',
-        gap: '12px',
-        padding: '12px 16px',
+        gap: '8px',
+        padding: '12px',
         backgroundColor: palette.background,
-        border: `1px solid ${palette.border}`,
+        // Inset stroke keeps the visual border inside the 82px height, as in
+        // the design frames (where strokes do not add to the frame size).
+        boxShadow: `inset 0 0 0 1px ${palette.border}`,
         borderRadius: '6px',
         color: palette.color,
       }}
@@ -81,19 +85,21 @@ export const Banner = ({
         component="span"
         sx={{
           display: 'inline-flex',
+          justifyContent: 'center',
+          width: 20,
           flexShrink: 0,
-          marginTop: '2px',
+          paddingTop: '2px',
         }}
         aria-hidden="true"
       >
         {icon ?? bannerIcon[variant]}
       </Box>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-        <Typography variant="P16B" component="p" sx={{ color: 'inherit' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+        <Typography variant="P14B" component="p" sx={{ color: 'inherit' }}>
           {title}
         </Typography>
         {children ? (
-          <Typography variant="P14R" component="div" sx={{ color: 'inherit' }}>
+          <Typography variant="P12R" component="div" sx={{ color: 'inherit' }}>
             {children}
           </Typography>
         ) : null}

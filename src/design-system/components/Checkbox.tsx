@@ -36,8 +36,8 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
       data-testid={testId}
       sx={[
         {
-          padding: '2px',
-          marginRight: '12px',
+          padding: 0,
+          marginRight: 0,
           color: tokens.color.border.neutralStrong,
           '& .MuiSvgIcon-root': { display: 'none' },
           '&:hover .DsCheckbox-box': {

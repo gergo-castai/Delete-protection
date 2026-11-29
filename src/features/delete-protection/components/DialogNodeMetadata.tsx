@@ -11,9 +11,9 @@ export const DialogNodeMetadata = ({ nodeName }: { nodeName: string }) => (
       style={{ color: tokens.color.fg.secondary }}
     />
     <Typography
-      variant="P16R"
+      variant="P14M"
       component="span"
-      sx={{ color: tokens.color.fg.secondary }}
+      sx={{ color: tokens.color.fg.secondary, fontWeight: 600 }}
     >
       {nodeName}
     </Typography>

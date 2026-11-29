@@ -70,6 +70,25 @@ All of the above map onto the vendored design-system tokens
 (`src/design-system/tokens/tokens.css`), not to ad-hoc hex values in component
 code.
 
+### Dialog internal metrics
+
+Measured from the dialog instances (`1476:134293`, `1476:134806`) and used as
+exact targets in the browser walkthrough:
+
+| Region         | Value                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------- |
+| Dialog         | 560×(418 delete / 380 disable / 356 enable), radius 10px, 1px inset stroke             |
+| Header         | 84px tall, padding 16/16/16/24, title 20/28, metadata 24px row (14/22, icon 16px)      |
+| Content        | padding 0/24, 16px gaps between alert, impact panel and acknowledgment                 |
+| Alert          | 82px tall, padding 12, icon column 20px + 8px gap, title 14/22, body 12/18, radius 6px |
+| Impact panel   | 126px (3 items) / 102px (2 items), padding 16, heading 14/22, 6px gaps, items 12/18    |
+| Acknowledgment | 22px row: 20px checkbox + 8px gap, label 14/22                                         |
+| Footer         | 72px tall, padding 20/24, action gap 12px, buttons 32px high, radius 5px, padding 0/12 |
+
+CSS `border` was replaced with `inset` box shadows for the dialog, alert and
+impact panel because the design strokes sit inside the frame box (a plain
+border would add 2px per element).
+
 ## Follow-up design clarifications
 
 Two details were confirmed against the linked Figma nodes after the first

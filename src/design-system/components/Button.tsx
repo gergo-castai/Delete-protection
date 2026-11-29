@@ -115,7 +115,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             gap: `${sizeStyle.gap}px`,
             height: sizeStyle.height,
             padding: sizeStyle.padding,
-            borderRadius: tokens.radius.sm,
+            borderRadius: '5px',
             fontFamily: tokens.typography.fontFamilyBody,
             fontWeight: 600,
             fontSize: sizeStyle.fontSize,
