@@ -5,7 +5,6 @@ import { Link as RouterLink } from 'react-router-dom';
 
 import {
   Box,
-  Checkbox as MuiCheckbox,
   Divider,
   Table,
   TableBody,
@@ -16,10 +15,13 @@ import {
 
 import {
   Button,
+  Checkbox,
   EmptyState,
   FailedToLoad,
   Icons,
   Skeleton,
+  ToggleButton,
+  ToggleButtonGroup,
   Tooltip,
   Typography,
   notify,
@@ -35,7 +37,17 @@ import { ResourceUsageCell } from './components/ResourceUsageCell';
 
 type TableView = 'default' | 'utilization' | 'pricing' | 'metadata';
 
-type SortColumn = 'name' | 'type' | 'price' | 'cpu' | 'memory' | 'status';
+type SortColumn =
+  | 'name'
+  | 'type'
+  | 'managedBy'
+  | 'offering'
+  | 'price'
+  | 'cpu'
+  | 'memory'
+  | 'gpu'
+  | 'eph'
+  | 'status';
 
 type SortState = { column: SortColumn; direction: 'asc' | 'desc' };
 
@@ -58,23 +70,23 @@ const VIEWS: { id: TableView; label: string }[] = [
 ];
 
 const headerCellSx = {
-  height: 36,
-  padding: '0 8px',
+  height: 40,
+  padding: '0 12px',
   borderBottom: `1px solid ${tokens.color.border.neutral}`,
-  backgroundColor: tokens.color.bg.surface,
-  color: tokens.color.fg.secondary,
+  backgroundColor: tokens.color.bg.surfaceSubtle,
+  color: tokens.color.fg.primary,
   fontFamily: tokens.typography.fontFamilyBody,
   fontSize: '10px',
-  lineHeight: '16px',
-  fontWeight: 700,
-  letterSpacing: '0.04em',
+  lineHeight: '12px',
+  fontWeight: 600,
+  letterSpacing: 0,
   textTransform: 'uppercase',
   whiteSpace: 'nowrap',
 } as const;
 
 const bodyCellSx = {
-  height: 44,
-  padding: '0 8px',
+  height: 40,
+  padding: '0 12px',
   borderBottom: `1px solid ${tokens.color.border.neutralSubtle}`,
   fontSize: '12px',
   color: tokens.color.fg.primary,
@@ -172,6 +184,17 @@ const compareNodes = (
       return left.name.localeCompare(right.name);
     case 'type':
       return left.instanceType.localeCompare(right.instanceType);
+    case 'managedBy':
+      return left.managedBy.localeCompare(right.managedBy);
+    case 'offering':
+      return left.resourceOffering.localeCompare(right.resourceOffering);
+    case 'gpu':
+      return left.resources.gpuCount - right.resources.gpuCount;
+    case 'eph':
+      return (
+        (left.resources.storage?.provisionedGib ?? 0) -
+        (right.resources.storage?.provisionedGib ?? 0)
+      );
     case 'price':
       return (
         left.pricing.effectivePricePerHour - right.pricing.effectivePricePerHour
@@ -310,7 +333,7 @@ export const NodesTable = ({
         flexDirection: 'column',
         backgroundColor: tokens.color.bg.surface,
         border: `1px solid ${tokens.color.border.neutral}`,
-        borderRadius: tokens.radius.lg,
+        borderRadius: '10px',
         overflow: 'hidden',
         minWidth: 0,
         maxWidth: '100%',
@@ -321,61 +344,52 @@ export const NodesTable = ({
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: '12px',
-          minHeight: 44,
-          padding: '6px 8px 6px 16px',
+          gap: '8px',
+          minHeight: 52,
+          padding: '12px 16px',
           flexWrap: 'wrap',
         }}
       >
-        <Typography variant="P14B" component="p" data-testid="nodes-count">
+        <Typography
+          variant="P14R"
+          component="p"
+          data-testid="nodes-count"
+          sx={{ fontWeight: 600 }}
+        >
           {recordsLabel}
         </Typography>
         <Box
           sx={{ ml: 'auto', display: 'flex', alignItems: 'center', gap: '8px' }}
         >
-          <Box
-            role="group"
-            aria-label="Table view"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: 2,
-              gap: 2,
-              border: `1px solid ${tokens.color.border.neutral}`,
-              borderRadius: tokens.radius.sm,
+          <ToggleButtonGroup
+            value={view}
+            onChange={(_, value) => {
+              if (value) {
+                setView(value as TableView);
+              }
             }}
+            aria-label="Table view"
+            testId="table-view"
           >
             {VIEWS.map((option) => (
-              <Box
+              <ToggleButton
                 key={option.id}
-                component="button"
-                type="button"
-                aria-pressed={view === option.id}
-                onClick={() => setView(option.id)}
-                sx={{
-                  height: 24,
-                  padding: '0 8px',
-                  border: 'none',
-                  borderRadius: tokens.radius.xs,
-                  backgroundColor:
-                    view === option.id
-                      ? tokens.color.bg.selection
-                      : 'transparent',
-                  color:
-                    view === option.id
-                      ? tokens.color.fg.primary
-                      : tokens.color.fg.secondary,
-                  fontFamily: tokens.typography.fontFamilyBody,
-                  fontSize: '12px',
-                  fontWeight: view === option.id ? 600 : 400,
-                  cursor: 'pointer',
-                  '&:hover': { backgroundColor: tokens.color.palette.grey100 },
-                }}
-              >
-                {option.label}
-              </Box>
+                value={option.id}
+                text={option.label}
+                testId={`table-view-${option.id}`}
+              />
             ))}
-          </Box>
+          </ToggleButtonGroup>
+          {isFiltered ? (
+            <Button
+              variant="text"
+              size="sm"
+              onClick={onClearFilters}
+              testId="clear-node-filters"
+            >
+              Clear all
+            </Button>
+          ) : null}
           <Tooltip title="Column settings are fixed in this prototype.">
             <Box
               component="span"
@@ -392,30 +406,6 @@ export const NodesTable = ({
             </Box>
           </Tooltip>
         </Box>
-      </Box>
-
-      <Box
-        sx={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          padding: '0 16px 12px',
-          flexWrap: 'wrap',
-        }}
-      >
-        <Typography variant="P12R" sx={{ color: 'text.secondary' }}>
-          Delete protection is managed from the node actions menu.
-        </Typography>
-        {isFiltered ? (
-          <Button
-            variant="text"
-            size="sm"
-            onClick={onClearFilters}
-            testId="clear-node-filters"
-          >
-            Clear all
-          </Button>
-        ) : null}
       </Box>
 
       {selectedNodes.length > 0 ? (
@@ -480,26 +470,36 @@ export const NodesTable = ({
       <Divider />
 
       <Box sx={{ overflowX: 'auto', maxWidth: '100%' }}>
-        <Table sx={{ minWidth: 960 }} aria-label="Cluster nodes">
+        <Table
+          sx={{ width: '100%', tableLayout: 'fixed', minWidth: 400 }}
+          aria-label="Cluster nodes"
+        >
           <caption className="visually-hidden">
             Nodes in cluster {`prod-us`}, including delete protection status
           </caption>
           <TableHead>
             <TableRow>
-              <TableCell sx={{ ...headerCellSx, width: 36, paddingLeft: 16 }}>
-                <MuiCheckbox
+              <TableCell
+                sx={{
+                  ...headerCellSx,
+                  width: 72,
+                  padding: 0,
+                  textAlign: 'center',
+                }}
+              >
+                <Checkbox
                   checked={allSelected}
                   indeterminate={
                     selectedIds.length > 0 &&
                     selectedIds.length < sortedNodes.length
                   }
                   onChange={toggleAll}
-                  inputProps={{ 'aria-label': 'Select all nodes' }}
-                  size="small"
-                  sx={{ padding: '4px' }}
+                  label="Select all nodes"
+                  testId="select-all-nodes"
+                  sx={{ padding: 0, margin: 0 }}
                 />
               </TableCell>
-              <TableCell sx={headerCellSx} scope="col">
+              <TableCell sx={{ ...headerCellSx, width: 170 }} scope="col">
                 <SortHeader
                   label="ID / Name"
                   column="name"
@@ -508,7 +508,7 @@ export const NodesTable = ({
                 />
               </TableCell>
               {visibleColumns.type ? (
-                <TableCell sx={headerCellSx} scope="col">
+                <TableCell sx={{ ...headerCellSx, width: 134 }} scope="col">
                   <SortHeader
                     label="Type"
                     column="type"
@@ -518,17 +518,27 @@ export const NodesTable = ({
                 </TableCell>
               ) : null}
               {visibleColumns.managedBy ? (
-                <TableCell sx={headerCellSx} scope="col">
-                  Managed by
+                <TableCell sx={{ ...headerCellSx, width: 90 }} scope="col">
+                  <SortHeader
+                    label="Managed by"
+                    column="managedBy"
+                    sort={sort}
+                    onSort={toggleSort}
+                  />
                 </TableCell>
               ) : null}
               {visibleColumns.offering ? (
-                <TableCell sx={headerCellSx} scope="col">
-                  Res. offering
+                <TableCell sx={{ ...headerCellSx, width: 118 }} scope="col">
+                  <SortHeader
+                    label="Res. offering"
+                    column="offering"
+                    sort={sort}
+                    onSort={toggleSort}
+                  />
                 </TableCell>
               ) : null}
               {visibleColumns.price ? (
-                <TableCell sx={headerCellSx} scope="col">
+                <TableCell sx={{ ...headerCellSx, width: 120 }} scope="col">
                   <SortHeader
                     label="Effective price"
                     column="price"
@@ -538,7 +548,7 @@ export const NodesTable = ({
                 </TableCell>
               ) : null}
               {visibleColumns.cpu ? (
-                <TableCell sx={headerCellSx} scope="col">
+                <TableCell sx={{ ...headerCellSx, width: 90 }} scope="col">
                   <SortHeader
                     label="CPU"
                     column="cpu"
@@ -549,7 +559,7 @@ export const NodesTable = ({
                 </TableCell>
               ) : null}
               {visibleColumns.memory ? (
-                <TableCell sx={headerCellSx} scope="col">
+                <TableCell sx={{ ...headerCellSx, width: 94 }} scope="col">
                   <SortHeader
                     label="Mem."
                     column="memory"
@@ -560,17 +570,29 @@ export const NodesTable = ({
                 </TableCell>
               ) : null}
               {visibleColumns.gpu ? (
-                <TableCell sx={headerCellSx} scope="col">
-                  GPU
+                <TableCell sx={{ ...headerCellSx, width: 64 }} scope="col">
+                  <SortHeader
+                    label="GPU"
+                    column="gpu"
+                    sort={sort}
+                    onSort={toggleSort}
+                    info="Number of GPUs on the node"
+                  />
                 </TableCell>
               ) : null}
               {visibleColumns.ephemeral ? (
-                <TableCell sx={headerCellSx} scope="col">
-                  Eph.
+                <TableCell sx={{ ...headerCellSx, width: 64 }} scope="col">
+                  <SortHeader
+                    label="Eph."
+                    column="eph"
+                    sort={sort}
+                    onSort={toggleSort}
+                    info="Ephemeral storage currently used by pods running on the node"
+                  />
                 </TableCell>
               ) : null}
               {visibleColumns.status ? (
-                <TableCell sx={headerCellSx} scope="col">
+                <TableCell sx={{ ...headerCellSx, width: 82 }} scope="col">
                   <SortHeader
                     label="Status"
                     column="status"
@@ -579,7 +601,10 @@ export const NodesTable = ({
                   />
                 </TableCell>
               ) : null}
-              <TableCell sx={{ ...headerCellSx, width: 48 }} scope="col">
+              <TableCell
+                sx={{ ...headerCellSx, width: 40, paddingRight: 12 }}
+                scope="col"
+              >
                 <span className="visually-hidden">Actions</span>
               </TableCell>
             </TableRow>
@@ -588,7 +613,14 @@ export const NodesTable = ({
             {isLoading ? (
               Array.from({ length: 4 }).map((_, index) => (
                 <TableRow key={`skeleton-${index}`}>
-                  <TableCell sx={{ ...bodyCellSx, paddingLeft: 16 }}>
+                  <TableCell
+                    sx={{
+                      ...bodyCellSx,
+                      width: 72,
+                      padding: 0,
+                      textAlign: 'center',
+                    }}
+                  >
                     <Skeleton width={16} height={16} />
                   </TableCell>
                   <TableCell sx={bodyCellSx}>
@@ -619,7 +651,7 @@ export const NodesTable = ({
               ))
             ) : isError ? (
               <TableRow>
-                <TableCell colSpan={11} sx={{ padding: 0 }}>
+                <TableCell colSpan={12} sx={{ padding: 0 }}>
                   <FailedToLoad
                     title="Failed to load nodes"
                     onRetry={onRetry}
@@ -628,7 +660,7 @@ export const NodesTable = ({
               </TableRow>
             ) : sortedNodes.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={11} sx={{ padding: 0 }}>
+                <TableCell colSpan={12} sx={{ padding: 0 }}>
                   {totalNodes === 0 ? (
                     <EmptyState
                       title="No nodes in this cluster"
@@ -667,6 +699,13 @@ export const NodesTable = ({
                       }}
                     >
                       <CopyButton value={node.id} label="Node ID" />
+                      {node.isExtended ? (
+                        <Icons.Globe
+                          size={14}
+                          aria-label="Extended node"
+                          style={{ color: tokens.color.fg.secondary }}
+                        />
+                      ) : null}
                       <Box
                         component={RouterLink}
                         to={`/clusters/prod-us/nodes/${node.id}`}
@@ -823,13 +862,19 @@ export const NodesTable = ({
                       },
                     }}
                   >
-                    <TableCell sx={{ ...bodyCellSx, paddingLeft: 16 }}>
-                      <MuiCheckbox
+                    <TableCell
+                      sx={{
+                        ...bodyCellSx,
+                        width: 72,
+                        padding: 0,
+                        textAlign: 'center',
+                      }}
+                    >
+                      <Checkbox
                         checked={isSelected}
                         onChange={() => toggleRow(node.id)}
-                        inputProps={{ 'aria-label': `Select ${node.name}` }}
-                        size="small"
-                        sx={{ padding: '4px' }}
+                        label={`Select ${node.name}`}
+                        sx={{ padding: 0, margin: 0 }}
                       />
                     </TableCell>
                     {rowCells}

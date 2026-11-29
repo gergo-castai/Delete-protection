@@ -10,6 +10,10 @@ export type {
   ButtonVariant,
 } from './components/Button';
 export { IconButton } from './components/IconButton';
+export { ToggleButton } from './components/ToggleButton';
+export type { ToggleButtonProps } from './components/ToggleButton';
+export { ToggleButtonGroup } from './components/ToggleButtonGroup';
+export type { ToggleButtonGroupProps } from './components/ToggleButtonGroup';
 export { Tooltip } from './components/Tooltip';
 export { Checkbox } from './components/Checkbox';
 export type { CheckboxProps } from './components/Checkbox';
@@ -25,8 +29,12 @@ export {
   notify,
 } from './components/Snackbar';
 export { SurfaceCard } from './components/SurfaceCard';
-export { HexIcon } from './components/HexIcon';
-export type { HexIconProps } from './components/HexIcon';
+export { SearchInput } from './components/SearchInput';
+export type { SearchInputProps } from './components/SearchInput';
+export { SelectField } from './components/SelectField';
+export type { SelectFieldProps, SelectOption } from './components/SelectField';
+export { HexIcon } from './vendor/hex-icon';
+export type { HexIconProps } from './vendor/hex-icon';
 export { EmptyState, FailedToLoad, Skeleton } from './components/Feedback';
 export { Icons } from './components/icons';
 

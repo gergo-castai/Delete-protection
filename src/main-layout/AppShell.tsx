@@ -65,10 +65,16 @@ export const Page = ({
     <Box
       sx={{
         width: '100%',
-        maxWidth: 1440,
-        minWidth: 0,
-        margin: '0 auto',
-        padding: { xs: '16px', md: '24px' },
+        maxWidth: 1920,
+        minWidth: 400,
+        marginLeft: 'auto',
+        marginRight: 'auto',
+        padding: '26px 40px',
+        display: 'flex',
+        flexDirection: 'column',
+        flex: '1 0 auto',
+        minHeight: '100%',
+        boxSizing: 'border-box',
       }}
     >
       {breadcrumbs}
@@ -92,7 +98,7 @@ export const PageHeader = ({
       alignItems: 'flex-start',
       justifyContent: 'space-between',
       gap: '16px',
-      marginBottom: '16px',
+      marginBottom: '24px',
       flexWrap: 'wrap',
     }}
   >

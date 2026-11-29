@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 
 import { createTheme } from '@mui/material/styles';
 
+import { dsPaletteTrees } from './paletteTrees';
 import { tokens } from './tokens';
 
 export type TypographyVariantName =
@@ -184,7 +185,9 @@ export const theme = createTheme({
       surfaceInverse: '#112934',
     },
     divider: '#E1E7EA',
-  },
+    // Palette trees consumed by vendored design-system components.
+    ...dsPaletteTrees,
+  } as never,
   typography: {
     fontFamily: body,
     ...typographyVariants,

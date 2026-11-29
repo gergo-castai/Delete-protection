@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 
 import { useSearchParams } from 'react-router-dom';
 
-import { Box, MenuItem, Popover, Select } from '@mui/material';
+import { Box, Popover } from '@mui/material';
 
 import {
   Button,
   EmptyState,
   Icons,
+  SearchInput,
+  SelectField,
   SurfaceCard,
   Typography,
   notify,
@@ -29,56 +31,6 @@ const TABS: { id: TabId; label: string }[] = [
 ];
 
 type ProtectionFilter = 'all' | 'protected' | 'unprotected';
-
-const FilterSelect = ({
-  value,
-  onChange,
-  options,
-  label,
-  testId,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  options: { value: string; label: string }[];
-  label: string;
-  testId: string;
-}) => (
-  <Select
-    value={value}
-    onChange={(event) => onChange(event.target.value)}
-    displayEmpty
-    size="small"
-    inputProps={{ 'aria-label': label }}
-    SelectDisplayProps={{ 'aria-label': label }}
-    data-testid={testId}
-    renderValue={(selected) =>
-      options.find((option) => option.value === selected)?.label ?? label
-    }
-    MenuProps={{ MenuListProps: { 'aria-label': `${label} options` } }}
-    sx={{
-      height: 30,
-      minWidth: 120,
-      backgroundColor: tokens.color.bg.surface,
-      fontSize: '12px',
-      fontFamily: tokens.typography.fontFamilyBody,
-      color: tokens.color.fg.primary,
-      '& .MuiOutlinedInput-notchedOutline': {
-        borderColor: tokens.color.border.neutral,
-      },
-      '&:hover .MuiOutlinedInput-notchedOutline': {
-        borderColor: tokens.color.border.neutralStrong,
-      },
-      '& .MuiSelect-select': { padding: '4px 28px 4px 10px' },
-      '& .MuiSelect-icon': { fontSize: 16, color: tokens.color.fg.secondary },
-    }}
-  >
-    {options.map((option) => (
-      <MenuItem key={option.value} value={option.value}>
-        {option.label}
-      </MenuItem>
-    ))}
-  </Select>
-);
 
 const SummaryStat = ({
   label,
@@ -181,7 +133,14 @@ const NodesPage = () => {
     <Page>
       <PageHeader
         title={
-          <Typography variant="H3" component="h1">
+          <Typography
+            variant="H3"
+            component="h1"
+            sx={{
+              fontFamily: tokens.typography.fontFamilyBody,
+              fontWeight: 600,
+            }}
+          >
             Nodes
           </Typography>
         }
@@ -207,51 +166,22 @@ const NodesPage = () => {
           alignItems: 'center',
           gap: '8px',
           flexWrap: 'wrap',
-          marginBottom: '16px',
+          rowGap: '8px',
+          marginBottom: '24px',
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            height: 30,
-            width: { xs: '100%', md: 320 },
-            padding: '0 8px',
-            border: `1px solid ${tokens.color.border.neutral}`,
-            borderRadius: tokens.radius.sm,
-            backgroundColor: tokens.color.bg.surface,
-            '&:focus-within': {
-              borderColor: tokens.color.border.neutralStrong,
-            },
-          }}
-        >
-          <Icons.MagnifyingGlass
-            size={14}
-            aria-hidden="true"
-            style={{ color: tokens.color.fg.secondary }}
-          />
-          <Box
-            component="input"
-            type="search"
+        <Box sx={{ flex: 1, minWidth: 240 }}>
+          <SearchInput
             value={search}
-            onChange={(event) => handleSearch(event.target.value)}
+            onChange={handleSearch}
             placeholder="Search nodes"
-            aria-label="Search nodes"
-            sx={{
-              border: 'none',
-              outline: 'none',
-              background: 'transparent',
-              width: '100%',
-              fontFamily: tokens.typography.fontFamilyBody,
-              fontSize: '12px',
-              color: tokens.color.fg.primary,
-            }}
+            ariaLabel="Search nodes"
+            testId="nodes-search"
           />
         </Box>
 
-        <FilterSelect
-          label="Workload"
+        <SelectField
+          ariaLabel="Workload"
           value={workload}
           onChange={setWorkload}
           testId="workload-filter"
@@ -261,8 +191,8 @@ const NodesPage = () => {
             { value: 'kube-system', label: 'kube-system' },
           ]}
         />
-        <FilterSelect
-          label="Managed by"
+        <SelectField
+          ariaLabel="Managed by"
           value={managedBy}
           onChange={setManagedBy}
           testId="managed-by-filter"
@@ -272,8 +202,8 @@ const NodesPage = () => {
             { value: 'self-managed', label: 'Self-managed' },
           ]}
         />
-        <FilterSelect
-          label="Status"
+        <SelectField
+          ariaLabel="Status"
           value={status}
           onChange={setStatus}
           testId="status-filter"
@@ -298,6 +228,12 @@ const NodesPage = () => {
           }
           testId="open-filters"
           sx={{
+            width: 87,
+            height: 32,
+            padding: '0 12px',
+            justifyContent: 'center',
+            gap: '8px',
+            borderRadius: '5px',
             border: `1px solid ${
               protection !== 'all'
                 ? tokens.color.action.primary
@@ -308,6 +244,8 @@ const NodesPage = () => {
                 ? tokens.color.bg.selection
                 : tokens.color.bg.surface,
             fontSize: '12px',
+            fontWeight: 500,
+            color: tokens.color.fg.primary,
           }}
         >
           Filter
@@ -396,9 +334,9 @@ const NodesPage = () => {
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: '4px',
+          gap: '32px',
           borderBottom: `1px solid ${tokens.color.border.neutral}`,
-          marginBottom: '16px',
+          marginBottom: '24px',
         }}
       >
         {TABS.map((tab) => {
@@ -428,25 +366,25 @@ const NodesPage = () => {
               }}
               sx={{
                 position: 'relative',
-                height: 36,
-                padding: '0 12px',
+                height: 30,
+                padding: '0 8px 8px',
                 border: 'none',
                 background: 'transparent',
                 color: isActive
-                  ? tokens.color.fg.primary
+                  ? tokens.color.fg.link
                   : tokens.color.fg.secondary,
                 fontFamily: tokens.typography.fontFamilyBody,
-                fontSize: '12px',
-                fontWeight: isActive ? 600 : 400,
+                fontSize: '14px',
+                lineHeight: '22px',
+                fontWeight: isActive ? 600 : 500,
                 cursor: 'pointer',
                 '&::after': {
                   content: '""',
                   position: 'absolute',
-                  left: 8,
-                  right: 8,
+                  left: 0,
+                  right: 0,
                   bottom: -1,
                   height: 2,
-                  borderRadius: 2,
                   backgroundColor: isActive
                     ? tokens.color.action.primary
                     : 'transparent',

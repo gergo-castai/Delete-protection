@@ -20,6 +20,7 @@ import {
   FailedToLoad,
   HexIcon,
   Icons,
+  SearchInput,
   Skeleton,
   SurfaceCard,
   Tooltip,
@@ -58,9 +59,9 @@ const DetailTabs = ({
       aria-label="Node details"
       sx={{
         display: 'flex',
-        gap: '4px',
+        gap: '32px',
         borderBottom: `1px solid ${tokens.color.border.neutral}`,
-        marginBottom: '16px',
+        marginBottom: '24px',
       }}
     >
       {tabs.map((tab) => {
@@ -78,25 +79,25 @@ const DetailTabs = ({
             onClick={() => onChange(tab.id)}
             sx={{
               position: 'relative',
-              height: 36,
-              padding: '0 12px',
+              height: 30,
+              padding: '0 8px 8px',
               border: 'none',
               background: 'transparent',
               color: isActive
-                ? tokens.color.fg.primary
+                ? tokens.color.fg.link
                 : tokens.color.fg.secondary,
               fontFamily: tokens.typography.fontFamilyBody,
-              fontSize: '12px',
-              fontWeight: isActive ? 600 : 400,
+              fontSize: '14px',
+              lineHeight: '22px',
+              fontWeight: isActive ? 600 : 500,
               cursor: 'pointer',
               '&::after': {
                 content: '""',
                 position: 'absolute',
-                left: 8,
-                right: 8,
+                left: 0,
+                right: 0,
                 bottom: -1,
                 height: 2,
-                borderRadius: 2,
                 backgroundColor: isActive
                   ? tokens.color.action.primary
                   : 'transparent',
@@ -326,7 +327,14 @@ const EmptyStatCard = ({
         textAlign: 'center',
       }}
     >
-      <HexIcon size={34} testId="resource-hex-icon" />
+      <HexIcon
+        size={40}
+        variant="success"
+        hexColor="blue.300"
+        iconColor="blue.500"
+        animationType="none"
+        testId="resource-hex-icon"
+      />
       <Typography sx={statCaptionSx}>{text}</Typography>
     </Box>
   </ResourceCardShell>
@@ -533,7 +541,14 @@ const PricingCard = ({ node }: { node: CastNode }) => {
             padding: '16px 0',
           }}
         >
-          <HexIcon size={34} testId="pricing-hex-icon" />
+          <HexIcon
+            size={40}
+            variant="success"
+            hexColor="blue.300"
+            iconColor="blue.500"
+            animationType="none"
+            testId="pricing-hex-icon"
+          />
           <Typography sx={statCaptionSx}>
             No discounts or commitments applied
           </Typography>
@@ -563,41 +578,13 @@ const WorkloadsCard = ({ node }: { node: CastNode }) => {
       padding="0"
       testId="node-workloads"
       action={
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            height: 30,
-            width: 200,
-            padding: '0 8px',
-            border: `1px solid ${tokens.color.border.neutral}`,
-            borderRadius: tokens.radius.sm,
-          }}
-        >
-          <Icons.MagnifyingGlass
-            size={14}
-            aria-hidden="true"
-            style={{ color: tokens.color.fg.secondary }}
-          />
-          <Box
-            component="input"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search workloads"
-            aria-label="Search workloads on this node"
-            sx={{
-              border: 'none',
-              outline: 'none',
-              background: 'transparent',
-              width: '100%',
-              fontFamily: tokens.typography.fontFamilyBody,
-              fontSize: '12px',
-              color: tokens.color.fg.primary,
-            }}
-          />
-        </Box>
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          placeholder="Search workloads"
+          ariaLabel="Search workloads on this node"
+          width={200}
+        />
       }
     >
       <Box sx={{ overflowX: 'auto' }}>
@@ -898,7 +885,14 @@ const NodeDetailsPage = () => {
       <PageHeader
         title={
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Typography variant="H3" component="h1">
+            <Typography
+              variant="H3"
+              component="h1"
+              sx={{
+                fontFamily: tokens.typography.fontFamilyBody,
+                fontWeight: 600,
+              }}
+            >
               {node.name}
             </Typography>
             <CopyButton value={node.name} label="Node name" />

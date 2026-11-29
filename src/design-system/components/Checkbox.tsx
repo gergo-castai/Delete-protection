@@ -12,11 +12,14 @@ export type CheckboxProps = Omit<MuiCheckboxProps, 'icon' | 'checkedIcon'> & {
   testId?: string;
 };
 
+// Mirrors the design-system checkbox body: surface fill, 1px control border,
+// 4px radius and 1em (20px at font-size 20) sizing.
 const boxSx = {
   width: 20,
   height: 20,
-  borderRadius: '4px',
-  border: `1px solid ${tokens.color.border.neutralStrong}`,
+  boxSizing: 'border-box',
+  borderRadius: tokens.radius.sm,
+  border: '1px solid var(--theme-border-action-control)',
   backgroundColor: tokens.color.bg.surface,
   display: 'flex',
   alignItems: 'center',
@@ -24,9 +27,17 @@ const boxSx = {
   flexShrink: 0,
 } as const;
 
+const checkedBoxSx = {
+  ...boxSx,
+  border: 'none',
+  backgroundColor: 'var(--theme-bg-selection-primary)',
+  color: 'var(--theme-fg-selection-on-primary)',
+} as const;
+
 /**
- * Checkbox with a visible label, matching the Cast design-system control
- * (20px rounded square, blue check when selected).
+ * Checkbox matching the Cast design-system controls:
+ * white body with a grey-300 control border, 4px radius, blue-500 fill when
+ * checked (blue-600 on hover) and a white check/dash.
  */
 export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
   ({ label, testId, sx, ...props }, ref) => (
@@ -34,15 +45,17 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
       {...props}
       ref={ref}
       data-testid={testId}
+      disableRipple
       sx={[
         {
           padding: 0,
           marginRight: 0,
-          color: tokens.color.border.neutralStrong,
           '& .MuiSvgIcon-root': { display: 'none' },
-          '&:hover .DsCheckbox-box': {
-            borderColor: tokens.color.border.neutralStrong,
-            backgroundColor: tokens.color.palette.grey50,
+          '&:hover .DsCheckbox-box:not(.DsCheckbox-checked)': {
+            borderColor: 'var(--theme-border-action-control-hover)',
+          },
+          '&:hover .DsCheckbox-checked': {
+            backgroundColor: 'var(--theme-bg-selection-primary-hover)',
           },
           '&.Mui-focusVisible .DsCheckbox-box': {
             outline: `2px solid ${tokens.color.border.focus}`,
@@ -55,15 +68,27 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
       checkedIcon={
         <Box
           component="span"
-          className="DsCheckbox-box"
-          sx={{
-            ...boxSx,
-            border: `1px solid ${tokens.color.action.primary}`,
-            backgroundColor: tokens.color.action.primary,
-            color: tokens.color.fg.onPrimary,
-          }}
+          className="DsCheckbox-box DsCheckbox-checked"
+          sx={checkedBoxSx}
         >
           <Icons.Check size={14} weight="bold" />
+        </Box>
+      }
+      indeterminateIcon={
+        <Box
+          component="span"
+          className="DsCheckbox-box DsCheckbox-checked"
+          sx={checkedBoxSx}
+        >
+          <Box
+            component="span"
+            sx={{
+              width: 8,
+              height: 2,
+              borderRadius: '1px',
+              backgroundColor: 'currentColor',
+            }}
+          />
         </Box>
       }
       inputProps={{
