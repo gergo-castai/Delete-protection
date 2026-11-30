@@ -137,6 +137,19 @@ Control states from the Figma components:
 | Checkbox   | white, stroke grey-300 #bac3c8, radius 4 | stroke grey-400 | checked #417ae9, hover #2a5cbb, 14px white check |
 | Table head | 40px, #fcfcfe, 10/12 600 grey-500        | —               | —                                                |
 
+## Design-system Storybook review
+
+Controls and chips were reviewed against the deployed DS Storybook
+(`storybook.dev.castai.co`) and corrected:
+
+| Component                          | Match    | Notes                                                                                                                                                                                                                                                       |
+| ---------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `StatusChip`                       | new      | Implemented to the DS API: `label`, `color` (success/info/neutral/warning/error), `size` (small 20px / medium 28px / large 32px), `variant` (subtle/strong), `caption`, `loading`, `slots.icon`; used for node statuses (`Ready`, `Draining`, `Not ready`). |
+| `Checkbox`                         | fixed    | DS checkboxes have no built-in label and expose only MUI props + `error`/`testId`; the custom `label` prop was removed and rows/header pass `inputProps['aria-label']` instead.                                                                             |
+| `ToggleButtonGroup`                | fixed    | Added the documented `allowUnselect` behaviour: `null` changes are filtered unless unselecting is enabled. `size` sm/md/lg and `ToggleButton` `text`/`icon` props already match.                                                                            |
+| `Search`, `Select`, `ToggleButton` | verified | Heights, radii, hover and focus states match the DS tokens (`#e1e7ea` default, `#bac3c8` hover, `#417ae9` focus).                                                                                                                                           |
+| `HexIcon`                          | verified | Vendored component used with its `success` variant for empty states.                                                                                                                                                                                        |
+
 ## Follow-up design clarifications
 
 Two details were confirmed against the linked Figma nodes after the first

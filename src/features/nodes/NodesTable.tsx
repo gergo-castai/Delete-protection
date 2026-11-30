@@ -494,7 +494,7 @@ export const NodesTable = ({
                     selectedIds.length < sortedNodes.length
                   }
                   onChange={toggleAll}
-                  label="Select all nodes"
+                  inputProps={{ 'aria-label': 'Select all nodes' }}
                   testId="select-all-nodes"
                   sx={{ padding: 0, margin: 0 }}
                 />
@@ -873,7 +873,7 @@ export const NodesTable = ({
                       <Checkbox
                         checked={isSelected}
                         onChange={() => toggleRow(node.id)}
-                        label={`Select ${node.name}`}
+                        inputProps={{ 'aria-label': `Select ${node.name}` }}
                         sx={{ padding: 0, margin: 0 }}
                       />
                     </TableCell>

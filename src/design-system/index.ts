@@ -21,6 +21,13 @@ export { Dialog } from './components/Dialog';
 export { Banner } from './components/Banner';
 export type { BannerVariant } from './components/Banner';
 export { Chip } from './components/Chip';
+export { StatusChip } from './components/StatusChip';
+export type {
+  StatusChipColor,
+  StatusChipProps,
+  StatusChipSize,
+  StatusChipVariant,
+} from './components/StatusChip';
 export type { ChipColor } from './components/Chip';
 export { EntityAction, EntityActions } from './components/EntityActions';
 export {

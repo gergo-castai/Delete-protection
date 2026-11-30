@@ -1,6 +1,4 @@
 import { forwardRef } from 'react';
-import type { ReactNode } from 'react';
-
 import { Box, Checkbox as MuiCheckbox } from '@mui/material';
 import type { CheckboxProps as MuiCheckboxProps } from '@mui/material';
 
@@ -8,7 +6,6 @@ import { Icons } from './icons';
 import { tokens } from '../tokens';
 
 export type CheckboxProps = Omit<MuiCheckboxProps, 'icon' | 'checkedIcon'> & {
-  label?: ReactNode;
   testId?: string;
 };
 
@@ -40,7 +37,7 @@ const checkedBoxSx = {
  * checked (blue-600 on hover) and a white check/dash.
  */
 export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
-  ({ label, testId, sx, ...props }, ref) => (
+  ({ testId, sx, ...props }, ref) => (
     <MuiCheckbox
       {...props}
       ref={ref}
@@ -91,9 +88,6 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
           />
         </Box>
       }
-      inputProps={{
-        'aria-label': typeof label === 'string' ? label : undefined,
-      }}
     />
   )
 );

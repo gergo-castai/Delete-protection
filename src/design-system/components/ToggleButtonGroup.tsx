@@ -7,6 +7,8 @@ import { tokens } from '../tokens';
 
 export type ToggleButtonGroupProps = Omit<MuiToggleButtonGroupProps, 'size'> & {
   children: ReactNode;
+  /** Allow clicking the active option to clear the selection. */
+  allowUnselect?: boolean;
   testId?: string;
 };
 
@@ -16,6 +18,8 @@ export type ToggleButtonGroupProps = Omit<MuiToggleButtonGroupProps, 'size'> & {
  */
 export const ToggleButtonGroup = ({
   children,
+  allowUnselect = false,
+  onChange,
   testId,
   sx,
   ...props
@@ -23,6 +27,12 @@ export const ToggleButtonGroup = ({
   <MuiToggleButtonGroup
     {...props}
     exclusive
+    onChange={(event, value) => {
+      if (!allowUnselect && value === null) {
+        return;
+      }
+      onChange?.(event, value);
+    }}
     data-testid={testId}
     sx={[
       {

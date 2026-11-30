@@ -1,25 +1,34 @@
-import { Chip } from '@/design-system';
+import { Chip, StatusChip } from '@/design-system';
 import type { NodeStatus, ResourceOffering } from '@/api/types';
 
 export const NodeStatusChip = ({ status }: { status: NodeStatus }) => {
   if (status === 'ready') {
     return (
-      <Chip color="success" testId="node-status-ready">
-        Ready
-      </Chip>
+      <StatusChip
+        label="Ready"
+        color="success"
+        size="small"
+        testId="node-status-ready"
+      />
     );
   }
   if (status === 'draining') {
     return (
-      <Chip color="warning" testId="node-status-draining">
-        Draining
-      </Chip>
+      <StatusChip
+        label="Draining"
+        color="warning"
+        size="small"
+        testId="node-status-draining"
+      />
     );
   }
   return (
-    <Chip color="error" testId="node-status-not-ready">
-      Not ready
-    </Chip>
+    <StatusChip
+      label="Not ready"
+      color="error"
+      size="small"
+      testId="node-status-not-ready"
+    />
   );
 };
 
